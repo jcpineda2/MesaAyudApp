@@ -5,10 +5,11 @@ namespace App\Models;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-class User extends Authenticatable
+class Usuario extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
@@ -54,7 +55,20 @@ class User extends Authenticatable
         ];
     }
 
-    public function persona() :BelongsTo{
+    public function persona(): BelongsTo
+    {
         return $this->belongsTo(Persona::class);
+    }
+
+    public function roles(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            Rol::class,
+            'usuario_rol',
+            'usuario_id',
+            'rol_id'
+        )
+            ->withPivot('organizacion_id')
+            ->withTimestamps();
     }
 }
