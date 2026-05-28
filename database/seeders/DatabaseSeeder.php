@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
+use App\Models\Usuario;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -15,11 +15,21 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            TicketTipoSeeder::class,
+            TicketEstadoSeeder::class,
+            TicketPrioridadSeeder::class,
+            TicketImpactoSeeder::class,
+            TicketUrgenciaSeeder::class,
+            TipoComentarioSeeder::class,
+            TipoEventoTicketSeeder::class,
+
+            RolBaseSeeder::class,
+            RolBaseSeeder::class,
+            PermisoSeeder::class,
+            RolPermisoSeeder::class,
+            SuperAdministradorSeeder::class,
         ]);
     }
 }

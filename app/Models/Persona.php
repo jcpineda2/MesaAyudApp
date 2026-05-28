@@ -11,7 +11,7 @@ class Persona extends Model
     protected $table = 'personas';
 
     protected $fillable = [
-        'organzacion_id',
+        'organizacion_id',
         'numero_documento',
         'nombres',
         'apellidos',
@@ -56,6 +56,6 @@ class Persona extends Model
 
     public function cargo(): BelongsTo
     {
-        return $this->belongsTo(Organizacion::class);
+        return $this->belongsTo(Cargo::class);
     }
 }
