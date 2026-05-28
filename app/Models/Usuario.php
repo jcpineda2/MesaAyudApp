@@ -6,6 +6,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -70,5 +71,23 @@ class Usuario extends Authenticatable
         )
             ->withPivot('organizacion_id')
             ->withTimestamps();
+    }
+
+    public function archivosSubidos(): HasMany
+    {
+        return $this->hasMany(Archivo::class, 'subido_por_usuario_id');
+    }
+
+    public function cambiosEstadoTicket(): HasMany
+    {
+        return $this->hasMany(
+            TicketEstadoHistorial::class,
+            'cambiado_por_usuario_id'
+        );
+    }
+
+    public function eventosTicket(): HasMany
+    {
+        return $this->hasMany(TicketEvento::class);
     }
 }

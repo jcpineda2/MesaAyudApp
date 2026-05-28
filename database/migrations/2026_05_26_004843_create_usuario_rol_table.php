@@ -24,7 +24,7 @@ return new class extends Migration
                 ->constrained('roles')
                 ->cascadeOnDelete();
 
-            $table->unique(['usuario_id', 'rol_id', 'organizacion_id'], 'usuario_rol_unique');
+            $table->unique(['usuario_id', 'rol_id'], 'usuario_rol_unique');
             $table->timestamps();
         });
     }

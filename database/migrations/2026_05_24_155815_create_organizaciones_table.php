@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('nombre')->unique();
             $table->string('email')->unique();
             $table->string('telefono');
-            $table->boolean('es_activa')->default('true');
+            $table->boolean('es_activa')->default(true);
             $table->timestamps();
         });
     }

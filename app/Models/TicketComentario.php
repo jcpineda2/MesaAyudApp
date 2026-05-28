@@ -45,5 +45,13 @@ class TicketComentario extends Model
         return $this->belongsTo(TipoComentario::class, 'tipo_comentario_id');
     }
 
-
+    public function archivos(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            Archivo::class,
+            'comentario_archivos',
+            'ticket_comentario_id',
+            'archivo_id'
+        )->withTimestamps();
+    }
 }

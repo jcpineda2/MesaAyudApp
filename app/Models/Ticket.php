@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Ticket extends Model
@@ -117,5 +118,26 @@ class Ticket extends Model
     public function comentarios(): HasMany
     {
         return $this->hasMany(TicketComentario::class);
+    }
+
+
+    public function archivos(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            Archivo::class,
+            'ticket_archivos',
+            'ticket_id',
+            'archivo_id'
+        )->withTimestamps();
+    }
+
+    public function historialEstados(): HasMany
+    {
+        return $this->hasMany(TicketEstadoHistorial::class);
+    }
+
+    public function eventos(): HasMany
+    {
+        return $this->hasMany(TicketEvento::class);
     }
 }

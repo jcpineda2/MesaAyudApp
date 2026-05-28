@@ -19,10 +19,10 @@ return new class extends Migration
                 ->cascadeOnDelete();
             $table->string('direccion')->nullable();
             $table->string('telefono');
-            $table->stirng('email')->nullable();
+            $table->string('email')->nullable();
             $table->boolean('es_principal');
-            $table->boolean('es_activa')->default('true');
-            $table->$table->timestamps();
+            $table->boolean('es_activa')->default(true);
+            $table->timestamps();
         });
     }
 
