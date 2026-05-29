@@ -2,13 +2,14 @@
 
 namespace Database\Seeders;
 
-use App\Models\EstadoUsuario;
+use App\Models\Organizacion;
 use App\Models\Persona;
 use App\Models\Rol;
 use App\Models\Usuario;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
 use RuntimeException;
 
 class SuperAdministradorSeeder extends Seeder
@@ -18,17 +19,12 @@ class SuperAdministradorSeeder extends Seeder
      */
     public function run(): void
     {
-        $organizacionId = env('SUPER_ADMIN_ORGANIZACION_ID');
         $numeroDocumento = env('SUPER_ADMIN_DOCUMENTO');
         $nombres = env('SUPER_ADMIN_NOMBRES');
         $apellidos = env('SUPER_ADMIN_APELLIDOS');
         $email = env('SUPER_ADMIN_EMAIL');
         $username = env('SUPER_ADMIN_USERNAME');
         $password = env('SUPER_ADMIN_PASSWORD');
-
-        if (blank($organizacionId)) {
-            throw new RuntimeException('Debe definir SUPER_ADMIN_ORGANIZACION_ID en el archivo .env.');
-        }
 
         if (blank($numeroDocumento)) {
             throw new RuntimeException('Debe definir SUPER_ADMIN_DOCUMENTO en el archivo .env.');
@@ -55,7 +51,6 @@ class SuperAdministradorSeeder extends Seeder
         }
 
         DB::transaction(function () use (
-            $organizacionId,
             $numeroDocumento,
             $nombres,
             $apellidos,
@@ -63,8 +58,19 @@ class SuperAdministradorSeeder extends Seeder
             $username,
             $password
         ) {
+            $organizacion = Organizacion::query()->updateOrCreate(
+                [
+                    'email' => 'organizacion@test.com',
+                ],
+                [
+                    'nombre' => 'Organización',
+                    'telefono' => '096515133',
+                    'es_activa' => true,
+                ]
+            );
+
             $rolSuperAdministrador = Rol::query()
-                ->where('nombre', 'Super Administrador')
+                ->where('nombre_rol', 'Super Administrador')
                 ->where('es_activo', true)
                 ->firstOrFail();
 
@@ -77,7 +83,7 @@ class SuperAdministradorSeeder extends Seeder
             }
 
             $persona->forceFill([
-                'organizacion_id' => (int) $organizacionId,
+                'organizacion_id' => $organizacion->id,
                 'numero_documento' => (string) $numeroDocumento,
                 'nombres' => (string) $nombres,
                 'apellidos' => (string) $apellidos,
@@ -93,26 +99,30 @@ class SuperAdministradorSeeder extends Seeder
             $usuario = Usuario::query()
                 ->where('persona_id', $persona->id)
                 ->orWhere('email', strtolower((string) $email))
-                ->orWhere('username', (string) $username)
+                ->orWhere('nombre_usuario', (string) $username)
                 ->first();
 
             if (! $usuario) {
                 $usuario = new Usuario();
             }
 
-            $usuario->forceFill([
+            $datosUsuario = [
                 'persona_id' => $persona->id,
-                'username' => (string) $username,
+                'nombre_usuario' => (string) $username,
                 'email' => strtolower((string) $email),
-                'password_hash' => Hash::make((string) $password),
-            ]);
+                'password' => Hash::make((string) $password),
+            ];
+
+            if (Schema::hasColumn('usuarios', 'es_activo')) {
+                $datosUsuario['es_activo'] = true;
+            }
+
+            $usuario->forceFill($datosUsuario);
 
             $usuario->save();
 
             $usuario->roles()->syncWithoutDetaching([
-                $rolSuperAdministrador->id => [
-                    'organizacion_id' => null,
-                ],
+                $rolSuperAdministrador->id,
             ]);
         });
     }

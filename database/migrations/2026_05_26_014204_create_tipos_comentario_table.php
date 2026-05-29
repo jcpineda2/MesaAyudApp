@@ -16,6 +16,7 @@ return new class extends Migration
 
             $table->string('codigo', 50)->unique();
             $table->string('nombre', 100);
+            $table->string('descripcion', 100);
 
             $table->boolean('es_activo')->default(true);
 

@@ -16,6 +16,7 @@ return new class extends Migration
 
             $table->string('codigo', 50)->unique();
             $table->string('nombre', 100);
+            $table->string('descripcion', 100);
 
             $table->unsignedTinyInteger('nivel')->default(1);
             $table->boolean('es_activo')->default(true);

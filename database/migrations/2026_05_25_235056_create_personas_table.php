@@ -13,20 +13,26 @@ return new class extends Migration
     {
         Schema::create('personas', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('organzacion_id')
+            $table->foreignId('organizacion_id')
                 ->constrained('organizaciones')
                 ->cascadeOnDelete();
             $table->string('numero_documento');
             $table->string('nombres');
             $table->string('apellidos');
             $table->string('email');
-            $table->string('telefono');
-            $table->foreignId('departamento_id')
+            $table->string('telefono')->nullable();
+            $table
+                ->foreignId('departamento_id')
+                ->nullable()
                 ->constrained('departamentos')
-                ->cascadeOnDelete();
-            $table->foreignId('cargo_id')
+                ->nullOnDelete();
+
+            $table
+                ->foreignId('cargo_id')
+                ->nullable()
                 ->constrained('cargos')
-                ->cascadeOnDelete();
+                ->nullOnDelete();
+
             $table->boolean('es_activo');
 
             $table->timestamps();

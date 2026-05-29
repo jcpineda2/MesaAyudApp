@@ -69,7 +69,6 @@ class Usuario extends Authenticatable
             'usuario_id',
             'rol_id'
         )
-            ->withPivot('organizacion_id')
             ->withTimestamps();
     }
 

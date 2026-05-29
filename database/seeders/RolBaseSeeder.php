@@ -42,8 +42,7 @@ class RolBaseSeeder extends Seeder
         foreach ($roles as $rol) {
             Rol::query()->updateOrCreate(
                 [
-                    'organizacion_id' => null,
-                    'nombre_rol' => $rol['nombre'],
+                    'nombre_rol' => $rol['nombre_rol'],
                 ],
                 [
                     'es_sistema' => $rol['es_sistema'],

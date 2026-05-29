@@ -213,7 +213,7 @@ class RolPermisoSeeder extends Seeder
     private function asignarPermisos(string $nombreRol, array $permisosIds): void
     {
         $rol = Rol::query()
-            ->where('nombre', $nombreRol)
+            ->where('nombre_rol', $nombreRol)
             ->firstOrFail();
 
         $rol->permisos()->sync($permisosIds);

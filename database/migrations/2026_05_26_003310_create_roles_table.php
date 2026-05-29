@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('roles', function (Blueprint $table) {
             $table->id();
             $table->string('nombre_rol');
+            $table->boolean('es_sistema');
             $table->boolean('es_activo')->default(true);
             $table->timestamps();
         });
