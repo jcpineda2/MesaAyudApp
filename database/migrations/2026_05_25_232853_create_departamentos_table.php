@@ -25,6 +25,7 @@ return new class extends Migration
                 ->constrained('departamentos')
                 ->cascadeOnDelete()->nullable();
 
+            $table->string('nombre')->nullable();
             $table->string('descripcion')->nullable();
             $table->boolean('es_activo')->default(true);
 

@@ -14,7 +14,7 @@ class Departamento extends Model
         'organizacion_id',
         'sede_id',
         'departamento_padre_id',
-        'nombre_departamento',
+        'nombre',
         'descripcion',
         'es_activo',
     ];
@@ -26,7 +26,7 @@ class Departamento extends Model
         ];
     }
 
-    protected function nombre_departamento(): Attribute
+    protected function nombre(): Attribute
     {
         return Attribute::make(
             get: fn(string $value) => ucfirst($value),
