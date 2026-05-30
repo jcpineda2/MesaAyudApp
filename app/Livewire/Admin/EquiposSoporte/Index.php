@@ -95,7 +95,7 @@ class Index extends Component
         $this->resetPage();
     }
 
-    #[Layout('layouts.app')]
+    #[Layout('layouts.admin')]
     public function render()
     {
         $organizaciones = Organizacion::query()

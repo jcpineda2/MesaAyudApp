@@ -325,95 +325,164 @@
                     placeholder="Buscar por código, asunto, solicitante, estado...">
             </div>
 
-            <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-slate-200 text-sm">
-                    <thead>
-                        <tr class="text-left text-xs font-black uppercase tracking-[0.2em] text-slate-400">
-                            <th class="py-3 pr-4">Código</th>
-                            <th class="py-3 pr-4">Ticket</th>
-                            <th class="py-3 pr-4">Solicitante</th>
-                            <th class="py-3 pr-4">Estado</th>
-                            <th class="py-3 pr-4">Prioridad</th>
-                            <th class="py-3 text-right">Acciones</th>
-                        </tr>
-                    </thead>
+            <div class="mb-6 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+                    <div>
+                        <label class="mb-2 block text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+                            Estado
+                        </label>
 
-                    <tbody class="divide-y divide-slate-100">
-                        @forelse ($tickets as $ticket)
-                            <tr>
-                                <td class="py-4 pr-4 font-bold text-slate-900">
-                                    {{ $ticket->codigo }}
-                                </td>
+                        <select wire:model.live="filtroEstadoId"
+                            class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
+                            <option value="">Todos</option>
 
-                                <td class="py-4 pr-4">
-                                    <p class="font-bold text-slate-900">
-                                        {{ $ticket->asunto }}
-                                    </p>
+                            @foreach ($estados as $estado)
+                                <option value="{{ $estado->id }}">
+                                    {{ $estado->nombre }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
 
-                                    <p class="mt-1 text-xs text-slate-500">
-                                        {{ $ticket->tipo?->nombre ?: 'Sin tipo' }}
-                                        @if ($ticket->categoria)
-                                            · {{ $ticket->categoria->nombre }}
-                                        @endif
-                                    </p>
-                                </td>
+                    <div>
+                        <label class="mb-2 block text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+                            Prioridad
+                        </label>
 
-                                <td class="py-4 pr-4">
-                                    <p class="font-semibold text-slate-800">
-                                        {{ $ticket->solicitante?->nombres }} {{ $ticket->solicitante?->apellidos }}
-                                    </p>
+                        <select wire:model.live="filtroPrioridadId"
+                            class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
+                            <option value="">Todas</option>
 
-                                    <p class="mt-1 text-xs text-slate-500">
-                                        {{ $ticket->organizacion?->nombre ?: 'Sin organización' }}
-                                    </p>
-                                </td>
+                            @foreach ($prioridades as $prioridad)
+                                <option value="{{ $prioridad->id }}">
+                                    {{ $prioridad->nombre }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
 
-                                <td class="py-4 pr-4">
-                                    <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
-                                        {{ $ticket->estado?->nombre ?: 'Sin estado' }}
-                                    </span>
-                                </td>
+                    <div>
+                        <label class="mb-2 block text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+                            Organización
+                        </label>
 
-                                <td class="py-4 pr-4">
-                                    <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
-                                        {{ $ticket->prioridad?->nombre ?: 'Sin prioridad' }}
-                                    </span>
-                                </td>
+                        <select wire:model.live="filtroOrganizacionId"
+                            class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
+                            <option value="">Todas</option>
 
-                                <td class="py-4 text-right">
-                                    <div class="flex justify-end gap-2">
-                                        <a href="{{ route('admin.tickets.show', $ticket) }}"
-                                            class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50">
-                                            Ver
-                                        </a>
+                            @foreach ($organizaciones as $organizacion)
+                                <option value="{{ $organizacion->id }}">
+                                    {{ $organizacion->nombre }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
 
-                                        <button type="button" wire:click="editar({{ $ticket->id }})"
-                                            class="rounded-xl bg-slate-900 px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-800">
-                                            Editar
-                                        </button>
+                    <div>
+                        <label class="mb-2 block text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+                            Desde
+                        </label>
 
-                                        <button type="button" wire:click="eliminar({{ $ticket->id }})"
-                                            wire:confirm="¿Eliminar este ticket?"
-                                            class="rounded-xl bg-red-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-500">
-                                            Eliminar
-                                        </button>
-                                    </div>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="6" class="py-10 text-center text-slate-500">
-                                    No hay tickets registrados.
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+                        <input type="date" wire:model.live="filtroFechaDesde"
+                            class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
+                    </div>
+
+                    <div>
+                        <label class="mb-2 block text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+                            Hasta
+                        </label>
+
+                        <input type="date" wire:model.live="filtroFechaHasta"
+                            class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
+                    </div>
+                </div>
+
+                <div class="mt-4 flex justify-end">
+                    <button type="button" wire:click="limpiarFiltros"
+                        class="inline-flex justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-100">
+                        Limpiar filtros
+                    </button>
+                </div>
             </div>
 
-            <div class="mt-6">
-                {{ $tickets->links() }}
+            <div class="mb-6 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+                    <div>
+                        <label class="mb-2 block text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+                            Estado
+                        </label>
+
+                        <select wire:model.live="filtroEstadoId"
+                            class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
+                            <option value="">Todos</option>
+
+                            @foreach ($estados as $estado)
+                                <option value="{{ $estado->id }}">
+                                    {{ $estado->nombre }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="mb-2 block text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+                            Prioridad
+                        </label>
+
+                        <select wire:model.live="filtroPrioridadId"
+                            class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
+                            <option value="">Todas</option>
+
+                            @foreach ($prioridades as $prioridad)
+                                <option value="{{ $prioridad->id }}">
+                                    {{ $prioridad->nombre }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="mb-2 block text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+                            Organización
+                        </label>
+
+                        <select wire:model.live="filtroOrganizacionId"
+                            class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
+                            <option value="">Todas</option>
+
+                            @foreach ($organizaciones as $organizacion)
+                                <option value="{{ $organizacion->id }}">
+                                    {{ $organizacion->nombre }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="mb-2 block text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+                            Desde
+                        </label>
+
+                        <input type="date" wire:model.live="filtroFechaDesde"
+                            class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
+                    </div>
+
+                    <div>
+                        <label class="mb-2 block text-xs font-black uppercase tracking-[0.18em] text-slate-400">
+                            Hasta
+                        </label>
+
+                        <input type="date" wire:model.live="filtroFechaHasta"
+                            class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
+                    </div>
+                </div>
+
+                <div class="mt-4 flex justify-end">
+                    <button type="button" wire:click="limpiarFiltros"
+                        class="inline-flex justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-100">
+                        Limpiar filtros
+                    </button>
+                </div>
             </div>
-        </section>
     </div>
 </div>

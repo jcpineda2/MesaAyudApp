@@ -98,7 +98,7 @@ class Index extends Component
     }
 
 
-    #[Layout('layouts.app')]
+    #[Layout('layouts.admin')]
     public function render()
     {
         $organizaciones = Organizacion::query()

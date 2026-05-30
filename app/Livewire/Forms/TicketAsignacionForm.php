@@ -11,11 +11,11 @@ class TicketAsignacionForm extends Form
 
     public ?int $equipo_soporte_id = null;
 
-    public ?int $usuario_asignado_id = null;
+    public ?int $tecnico_usuario_id = null;
 
-    public ?string $observacion = null;
+    public ?string $motivo_liberacion = null;
 
-    public bool $es_activa = true;
+    public bool $es_asignacion_actual = true;
 
     public function rules(): array
     {
@@ -25,17 +25,17 @@ class TicketAsignacionForm extends Form
                 'integer',
                 'exists:equipos_soporte,id',
             ],
-            'usuario_asignado_id' => [
+            'tecnico_usuario_id' => [
                 'nullable',
                 'integer',
                 'exists:usuarios,id',
             ],
-            'observacion' => [
+            'motivo_liberacion' => [
                 'nullable',
                 'string',
                 'max:1000',
             ],
-            'es_activa' => [
+            'es_asignacion_actual' => [
                 'boolean',
             ],
         ];
@@ -45,19 +45,19 @@ class TicketAsignacionForm extends Form
     {
         return [
             'equipo_soporte_id' => 'equipo de soporte',
-            'usuario_asignado_id' => 'usuario asignado',
-            'observacion' => 'observación',
-            'es_activa' => 'asignación activa',
+            'tecnico_usuario_id' => 'técnico asignado',
+            'motivo_liberacion' => 'motivo de liberación',
+            'es_asignacion_actual' => 'asignación actual',
         ];
     }
 
     public function setTicketAsignacion(TicketAsignacion $ticketAsignacion): void
     {
         $this->id = $ticketAsignacion->id;
-    $this->equipo_soporte_id = $ticketAsignacion->equipo_soporte_id;
-        $this->usuario_asignado_id = $ticketAsignacion->usuario_asignado_id;
-        $this->observacion = $ticketAsignacion->observacion;
-        $this->es_activa = (bool) $ticketAsignacion->es_activa;
+        $this->equipo_soporte_id = $ticketAsignacion->equipo_soporte_id;
+        $this->tecnico_usuario_id = $ticketAsignacion->tecnico_usuario_id;
+        $this->motivo_liberacion = $ticketAsignacion->motivo_liberacion;
+        $this->es_asignacion_actual = (bool) $ticketAsignacion->es_asignacion_actual;
     }
 
     public function resetear(): void
@@ -66,8 +66,8 @@ class TicketAsignacionForm extends Form
 
         $this->id = null;
         $this->equipo_soporte_id = null;
-        $this->usuario_asignado_id = null;
-        $this->observacion = null;
-        $this->es_activa = true;
+        $this->tecnico_usuario_id = null;
+        $this->motivo_liberacion = null;
+        $this->es_asignacion_actual = true;
     }
 }

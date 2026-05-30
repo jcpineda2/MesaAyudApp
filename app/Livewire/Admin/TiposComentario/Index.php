@@ -80,7 +80,7 @@ class Index extends Component
         $this->resetPage();
     }
 
-    #[Layout('layouts.app')]
+    #[Layout('layouts.admin')]
     public function render()
     {
         $tiposComentario = TipoComentario::query()

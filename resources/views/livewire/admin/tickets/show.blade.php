@@ -6,7 +6,8 @@
             <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                 <div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="rounded-full bg-slate-900 px-3 py-1 text-xs font-black uppercase tracking-[0.18em] text-white">
+                        <span
+                            class="rounded-full bg-slate-900 px-3 py-1 text-xs font-black uppercase tracking-[0.18em] text-white">
                             {{ $ticket->codigo }}
                         </span>
 
@@ -29,10 +30,8 @@
                 </div>
 
                 <div class="flex flex-col gap-2 sm:flex-row">
-                    <a
-                        href="{{ route('admin.tickets.index') }}"
-                        class="inline-flex justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
-                    >
+                    <a href="{{ route('admin.tickets.index') }}"
+                        class="inline-flex justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50">
                         Volver al listado
                     </a>
                 </div>
@@ -42,39 +41,27 @@
         {{-- Pestañas --}}
         <section class="rounded-3xl border border-slate-200 bg-white p-2 shadow-sm">
             <div class="flex flex-wrap gap-2">
-                <button
-                    type="button"
-                    wire:click="cambiarSeccion('resumen')"
-                    @class([
-                        'rounded-2xl px-4 py-2.5 text-sm font-bold transition',
-                        'bg-slate-900 text-white' => $seccionActiva === 'resumen',
-                        'text-slate-600 hover:bg-slate-100' => $seccionActiva !== 'resumen',
-                    ])
-                >
+                <button type="button" wire:click="cambiarSeccion('resumen')" @class([
+                    'rounded-2xl px-4 py-2.5 text-sm font-bold transition',
+                    'bg-slate-900 text-white' => $seccionActiva === 'resumen',
+                    'text-slate-600 hover:bg-slate-100' => $seccionActiva !== 'resumen',
+                ])>
                     Resumen
                 </button>
 
-                <button
-                    type="button"
-                    wire:click="cambiarSeccion('estado')"
-                    @class([
-                        'rounded-2xl px-4 py-2.5 text-sm font-bold transition',
-                        'bg-slate-900 text-white' => $seccionActiva === 'estado',
-                        'text-slate-600 hover:bg-slate-100' => $seccionActiva !== 'estado',
-                    ])
-                >
+                <button type="button" wire:click="cambiarSeccion('estado')" @class([
+                    'rounded-2xl px-4 py-2.5 text-sm font-bold transition',
+                    'bg-slate-900 text-white' => $seccionActiva === 'estado',
+                    'text-slate-600 hover:bg-slate-100' => $seccionActiva !== 'estado',
+                ])>
                     Estado
                 </button>
 
-                <button
-                    type="button"
-                    wire:click="cambiarSeccion('asignaciones')"
-                    @class([
-                        'rounded-2xl px-4 py-2.5 text-sm font-bold transition',
-                        'bg-slate-900 text-white' => $seccionActiva === 'asignaciones',
-                        'text-slate-600 hover:bg-slate-100' => $seccionActiva !== 'asignaciones',
-                    ])
-                >
+                <button type="button" wire:click="cambiarSeccion('asignaciones')" @class([
+                    'rounded-2xl px-4 py-2.5 text-sm font-bold transition',
+                    'bg-slate-900 text-white' => $seccionActiva === 'asignaciones',
+                    'text-slate-600 hover:bg-slate-100' => $seccionActiva !== 'asignaciones',
+                ])>
                     Asignaciones
 
                     <span @class([
@@ -86,15 +73,11 @@
                     </span>
                 </button>
 
-                <button
-                    type="button"
-                    wire:click="cambiarSeccion('adjuntos')"
-                    @class([
-                        'rounded-2xl px-4 py-2.5 text-sm font-bold transition',
-                        'bg-slate-900 text-white' => $seccionActiva === 'adjuntos',
-                        'text-slate-600 hover:bg-slate-100' => $seccionActiva !== 'adjuntos',
-                    ])
-                >
+                <button type="button" wire:click="cambiarSeccion('adjuntos')" @class([
+                    'rounded-2xl px-4 py-2.5 text-sm font-bold transition',
+                    'bg-slate-900 text-white' => $seccionActiva === 'adjuntos',
+                    'text-slate-600 hover:bg-slate-100' => $seccionActiva !== 'adjuntos',
+                ])>
                     Adjuntos
 
                     <span @class([
@@ -106,15 +89,11 @@
                     </span>
                 </button>
 
-                <button
-                    type="button"
-                    wire:click="cambiarSeccion('comentarios')"
-                    @class([
-                        'rounded-2xl px-4 py-2.5 text-sm font-bold transition',
-                        'bg-slate-900 text-white' => $seccionActiva === 'comentarios',
-                        'text-slate-600 hover:bg-slate-100' => $seccionActiva !== 'comentarios',
-                    ])
-                >
+                <button type="button" wire:click="cambiarSeccion('comentarios')" @class([
+                    'rounded-2xl px-4 py-2.5 text-sm font-bold transition',
+                    'bg-slate-900 text-white' => $seccionActiva === 'comentarios',
+                    'text-slate-600 hover:bg-slate-100' => $seccionActiva !== 'comentarios',
+                ])>
                     Comentarios
 
                     <span @class([
@@ -355,7 +334,8 @@
 
                             <p class="mt-2 font-bold text-slate-900">
                                 @if ($ticket->creadoPor?->persona)
-                                    {{ $ticket->creadoPor->persona->nombres }} {{ $ticket->creadoPor->persona->apellidos }}
+                                    {{ $ticket->creadoPor->persona->nombres }}
+                                    {{ $ticket->creadoPor->persona->apellidos }}
                                 @else
                                     {{ $ticket->creadoPor?->nombre_usuario ?: 'Sistema / sin usuario' }}
                                 @endif
@@ -408,11 +388,8 @@
                             </p>
                         </div>
 
-                        <button
-                            type="button"
-                            wire:click="mostrarCambioEstado"
-                            class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800"
-                        >
+                        <button type="button" wire:click="mostrarCambioEstado"
+                            class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">
                             Cambiar estado
                         </button>
                     </div>
@@ -425,10 +402,8 @@
                                         Nuevo estado
                                     </label>
 
-                                    <select
-                                        wire:model="cambioEstadoForm.estado_id"
-                                        class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
-                                    >
+                                    <select wire:model="cambioEstadoForm.estado_id"
+                                        class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
                                         <option value="">Seleccione un estado</option>
 
                                         @foreach ($estados as $estado)
@@ -448,12 +423,9 @@
                                         Observación
                                     </label>
 
-                                    <textarea
-                                        rows="3"
-                                        wire:model="cambioEstadoForm.observacion"
+                                    <textarea rows="3" wire:model="cambioEstadoForm.observacion"
                                         class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
-                                        placeholder="Motivo o comentario del cambio de estado..."
-                                    ></textarea>
+                                        placeholder="Motivo o comentario del cambio de estado..."></textarea>
 
                                     @error('cambioEstadoForm.observacion')
                                         <p class="mt-2 text-sm font-semibold text-red-600">{{ $message }}</p>
@@ -461,18 +433,13 @@
                                 </div>
 
                                 <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-                                    <button
-                                        type="button"
-                                        wire:click="cancelarCambioEstado"
-                                        class="inline-flex justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
-                                    >
+                                    <button type="button" wire:click="cancelarCambioEstado"
+                                        class="inline-flex justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50">
                                         Cancelar
                                     </button>
 
-                                    <button
-                                        type="submit"
-                                        class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800"
-                                    >
+                                    <button type="submit"
+                                        class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">
                                         Guardar cambio
                                     </button>
                                 </div>
@@ -486,7 +453,8 @@
                                 <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                                     <div>
                                         <div class="flex flex-wrap items-center gap-2">
-                                            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
+                                            <span
+                                                class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
                                                 {{ $historial->estadoAnterior?->nombre ?: 'Sin estado' }}
                                             </span>
 
@@ -494,16 +462,18 @@
                                                 →
                                             </span>
 
-                                            <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
+                                            <span
+                                                class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
                                                 {{ $historial->estadoNuevo?->nombre ?: 'Sin estado' }}
                                             </span>
                                         </div>
 
                                         <p class="mt-3 text-sm font-bold text-slate-900">
-                                            @if ($historial->usuario?->persona)
-                                                {{ $historial->usuario->persona->nombres }} {{ $historial->usuario->persona->apellidos }}
+                                            @if ($historial->cambiadoPor?->persona)
+                                                {{ $historial->cambiadoPor->persona->nombres }}
+                                                {{ $historial->cambiadoPor->persona->apellidos }}
                                             @else
-                                                {{ $historial->usuario?->nombre_usuario ?: 'Sistema / sin usuario' }}
+                                                {{ $historial->cambiadoPor?->nombre_usuario ?: 'Sistema / sin usuario' }}
                                             @endif
                                         </p>
 
@@ -520,7 +490,8 @@
                                 </div>
                             </article>
                         @empty
-                            <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-500">
+                            <div
+                                class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-500">
                                 Todavía no hay cambios de estado registrados.
                             </div>
                         @endforelse
@@ -543,7 +514,8 @@
                             <article class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
                                 <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                                     <div>
-                                        <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
+                                        <span
+                                            class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
                                             {{ $evento->tipoEvento?->nombre ?: 'Evento' }}
                                         </span>
 
@@ -558,7 +530,8 @@
                                         <p class="mt-1 text-xs text-slate-500">
                                             Usuario:
                                             @if ($evento->usuario?->persona)
-                                                {{ $evento->usuario->persona->nombres }} {{ $evento->usuario->persona->apellidos }}
+                                                {{ $evento->usuario->persona->nombres }}
+                                                {{ $evento->usuario->persona->apellidos }}
                                             @else
                                                 {{ $evento->usuario?->nombre_usuario ?: 'Sistema / sin usuario' }}
                                             @endif
@@ -567,7 +540,8 @@
                                 </div>
                             </article>
                         @empty
-                            <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-500">
+                            <div
+                                class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-500">
                                 Todavía no hay eventos registrados para este ticket.
                             </div>
                         @endforelse
@@ -594,11 +568,8 @@
                         </p>
                     </div>
 
-                    <button
-                        type="button"
-                        wire:click="crearAsignacion"
-                        class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800"
-                    >
+                    <button type="button" wire:click="crearAsignacion"
+                        class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">
                         Nueva asignación
                     </button>
                 </div>
@@ -612,10 +583,8 @@
                                         Equipo de soporte
                                     </label>
 
-                                    <select
-                                        wire:model="asignacionForm.equipo_soporte_id"
-                                        class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
-                                    >
+                                    <select wire:model="asignacionForm.equipo_soporte_id"
+                                        class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
                                         <option value="">Seleccione un equipo</option>
 
                                         @foreach ($equiposSoporte as $equipoSoporte)
@@ -635,10 +604,8 @@
                                         Usuario asignado
                                     </label>
 
-                                    <select
-                                        wire:model="asignacionForm.usuario_asignado_id"
-                                        class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
-                                    >
+                                    <select wire:model="asignacionForm.tecnico_usuario_id"
+                                        class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
                                         <option value="">Sin usuario específico</option>
 
                                         @foreach ($usuarios as $usuario)
@@ -646,7 +613,8 @@
                                                 {{ $usuario->nombre_usuario }}
 
                                                 @if ($usuario->persona)
-                                                    - {{ $usuario->persona->nombres }} {{ $usuario->persona->apellidos }}
+                                                    - {{ $usuario->persona->nombres }}
+                                                    {{ $usuario->persona->apellidos }}
                                                 @endif
                                             </option>
                                         @endforeach
@@ -663,45 +631,35 @@
                                     Observación
                                 </label>
 
-                                <textarea
-                                    rows="3"
-                                    wire:model="asignacionForm.observacion"
+                                <textarea rows="3" wire:model="asignacionForm.motivo_liberacion"
                                     class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
-                                    placeholder="Observación breve sobre la asignación..."
-                                ></textarea>
+                                    placeholder="Observación breve sobre la asignación..."></textarea>
 
-                                @error('asignacionForm.observacion')
+                                @error('asignacionForm.motivo_liberacion')
                                     <p class="mt-2 text-sm font-semibold text-red-600">{{ $message }}</p>
                                 @enderror
                             </div>
 
-                            <label class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-sm font-semibold text-slate-700">
-                                <input
-                                    type="checkbox"
-                                    wire:model="asignacionForm.es_activa"
-                                    class="h-4 w-4 rounded border-slate-300"
-                                >
+                            <label
+                                class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-sm font-semibold text-slate-700">
+                                <input type="checkbox" wire:model="asignacionForm.es_asignacion_actual"
+                                    class="h-4 w-4 rounded border-slate-300">
 
                                 Asignación activa
                             </label>
 
-                            @error('asignacionForm.es_activa')
+                            @error('asignacionForm.es_asignacion_actual')
                                 <p class="mt-2 text-sm font-semibold text-red-600">{{ $message }}</p>
                             @enderror
 
                             <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-                                <button
-                                    type="button"
-                                    wire:click="cancelarAsignacion"
-                                    class="inline-flex justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
-                                >
+                                <button type="button" wire:click="cancelarAsignacion"
+                                    class="inline-flex justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50">
                                     Cancelar
                                 </button>
 
-                                <button
-                                    type="submit"
-                                    class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800"
-                                >
+                                <button type="submit"
+                                    class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">
                                     Guardar asignación
                                 </button>
                             </div>
@@ -715,27 +673,31 @@
                             <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                                 <div>
                                     <div class="flex flex-wrap items-center gap-2">
-                                        @if ($asignacion->es_activa)
-                                            <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
+                                        @if ($asignacion->es_asignacion_actual)
+                                            <span
+                                                class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
                                                 Activa
                                             </span>
                                         @else
-                                            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">
+                                            <span
+                                                class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">
                                                 Inactiva
                                             </span>
                                         @endif
 
-                                        <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
+                                        <span
+                                            class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
                                             {{ $asignacion->equipoSoporte?->nombre ?: 'Sin equipo' }}
                                         </span>
                                     </div>
 
                                     <p class="mt-3 text-sm font-bold text-slate-900">
                                         Técnico:
-                                        @if ($asignacion->usuarioAsignado?->persona)
-                                            {{ $asignacion->usuarioAsignado->persona->nombres }} {{ $asignacion->usuarioAsignado->persona->apellidos }}
+                                        @if ($asignacion->tecnico?->persona)
+                                            {{ $asignacion->tecnico->persona->nombres }}
+                                            {{ $asignacion->tecnico->persona->apellidos }}
                                         @else
-                                            {{ $asignacion->usuarioAsignado?->nombre_usuario ?: 'Sin usuario específico' }}
+                                            {{ $asignacion->tecnico?->nombre_usuario ?: 'Sin técnico específico' }}
                                         @endif
                                     </p>
 
@@ -751,35 +713,30 @@
                                         </p>
                                     @endif
 
-                                    @if ($asignacion->observacion)
+                                    @if ($asignacion->motivo_liberacion)
                                         <p class="mt-4 whitespace-pre-line text-sm leading-7 text-slate-700">
-                                            {{ $asignacion->observacion }}
+                                            {{ $asignacion->motivo_liberacion }}
                                         </p>
                                     @endif
                                 </div>
 
                                 <div class="flex justify-end gap-2">
-                                    <button
-                                        type="button"
-                                        wire:click="editarAsignacion({{ $asignacion->id }})"
-                                        class="rounded-xl bg-slate-900 px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-800"
-                                    >
+                                    <button type="button" wire:click="editarAsignacion({{ $asignacion->id }})"
+                                        class="rounded-xl bg-slate-900 px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-800">
                                         Editar
                                     </button>
 
-                                    <button
-                                        type="button"
-                                        wire:click="eliminarAsignacion({{ $asignacion->id }})"
+                                    <button type="button" wire:click="eliminarAsignacion({{ $asignacion->id }})"
                                         wire:confirm="¿Eliminar esta asignación?"
-                                        class="rounded-xl bg-red-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-500"
-                                    >
+                                        class="rounded-xl bg-red-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-500">
                                         Eliminar
                                     </button>
                                 </div>
                             </div>
                         </article>
                     @empty
-                        <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-500">
+                        <div
+                            class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-500">
                             Este ticket todavía no tiene asignaciones.
                         </div>
                     @endforelse
@@ -805,11 +762,8 @@
                         </p>
                     </div>
 
-                    <button
-                        type="button"
-                        wire:click="crearArchivo"
-                        class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800"
-                    >
+                    <button type="button" wire:click="crearArchivo"
+                        class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">
                         Adjuntar archivo
                     </button>
                 </div>
@@ -822,12 +776,9 @@
                                     Archivo
                                 </label>
 
-                                <input
-                                    wire:key="{{ $archivoInputKey }}"
-                                    type="file"
+                                <input wire:key="{{ $archivoInputKey }}" type="file"
                                     wire:model="archivoForm.archivo"
-                                    class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition file:mr-4 file:rounded-xl file:border-0 file:bg-slate-900 file:px-4 file:py-2 file:text-sm file:font-bold file:text-white hover:file:bg-slate-800 focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
-                                >
+                                    class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition file:mr-4 file:rounded-xl file:border-0 file:bg-slate-900 file:px-4 file:py-2 file:text-sm file:font-bold file:text-white hover:file:bg-slate-800 focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
 
                                 <p class="mt-2 text-xs text-slate-500">
                                     Tamaño máximo permitido: 10 MB.
@@ -837,24 +788,20 @@
                                     <p class="mt-2 text-sm font-semibold text-red-600">{{ $message }}</p>
                                 @enderror
 
-                                <div wire:loading wire:target="archivoForm.archivo" class="mt-2 text-sm font-semibold text-blue-700">
+                                <div wire:loading wire:target="archivoForm.archivo"
+                                    class="mt-2 text-sm font-semibold text-blue-700">
                                     Cargando archivo...
                                 </div>
                             </div>
 
                             <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-                                <button
-                                    type="button"
-                                    wire:click="cancelarArchivo"
-                                    class="inline-flex justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
-                                >
+                                <button type="button" wire:click="cancelarArchivo"
+                                    class="inline-flex justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50">
                                     Cancelar
                                 </button>
 
-                                <button
-                                    type="submit"
-                                    class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800"
-                                >
+                                <button type="submit"
+                                    class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">
                                     Guardar archivo
                                 </button>
                             </div>
@@ -879,7 +826,8 @@
                                         <span>·</span>
 
                                         <span>
-                                            {{ number_format(($ticketArchivo->archivo?->tamanio_bytes ?? 0) / 1024, 2, ',', '.') }} KB
+                                            {{ number_format(($ticketArchivo->archivo?->tamanio_bytes ?? 0) / 1024, 2, ',', '.') }}
+                                            KB
                                         </span>
 
                                         <span>·</span>
@@ -903,28 +851,24 @@
 
                                 <div class="flex justify-end gap-2">
                                     @if ($ticketArchivo->archivo?->ruta)
-                                        <a
-                                            href="{{ asset('storage/' . $ticketArchivo->archivo->ruta) }}"
+                                        <a href="{{ asset('storage/' . $ticketArchivo->archivo->ruta) }}"
                                             target="_blank"
-                                            class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
-                                        >
+                                            class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50">
                                             Ver
                                         </a>
                                     @endif
 
-                                    <button
-                                        type="button"
-                                        wire:click="eliminarArchivo({{ $ticketArchivo->id }})"
+                                    <button type="button" wire:click="eliminarArchivo({{ $ticketArchivo->id }})"
                                         wire:confirm="¿Eliminar este archivo adjunto?"
-                                        class="rounded-xl bg-red-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-500"
-                                    >
+                                        class="rounded-xl bg-red-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-500">
                                         Eliminar
                                     </button>
                                 </div>
                             </div>
                         </article>
                     @empty
-                        <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-500">
+                        <div
+                            class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-500">
                             Este ticket todavía no tiene archivos adjuntos.
                         </div>
                     @endforelse
@@ -957,10 +901,8 @@
                                     Tipo de comentario
                                 </label>
 
-                                <select
-                                    wire:model="comentarioForm.tipo_comentario_id"
-                                    class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
-                                >
+                                <select wire:model="comentarioForm.tipo_comentario_id"
+                                    class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
                                     <option value="">Seleccione un tipo</option>
 
                                     @foreach ($tiposComentario as $tipoComentario)
@@ -976,12 +918,10 @@
                             </div>
 
                             <div class="flex items-end">
-                                <label class="flex w-full items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm font-semibold text-slate-700">
-                                    <input
-                                        type="checkbox"
-                                        wire:model="comentarioForm.es_interno"
-                                        class="h-4 w-4 rounded border-slate-300"
-                                    >
+                                <label
+                                    class="flex w-full items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm font-semibold text-slate-700">
+                                    <input type="checkbox" wire:model="comentarioForm.es_interno"
+                                        class="h-4 w-4 rounded border-slate-300">
 
                                     Comentario interno
                                 </label>
@@ -993,12 +933,9 @@
                                 Comentario
                             </label>
 
-                            <textarea
-                                rows="5"
-                                wire:model="comentarioForm.comentario"
+                            <textarea rows="5" wire:model="comentarioForm.comentario"
                                 class="w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
-                                placeholder="Escribe el comentario del ticket..."
-                            ></textarea>
+                                placeholder="Escribe el comentario del ticket..."></textarea>
 
                             @error('comentarioForm.comentario')
                                 <p class="mt-2 text-sm font-semibold text-red-600">{{ $message }}</p>
@@ -1006,10 +943,8 @@
                         </div>
 
                         <div class="flex justify-end">
-                            <button
-                                type="submit"
-                                class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800"
-                            >
+                            <button type="submit"
+                                class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">
                                 Guardar comentario
                             </button>
                         </div>
@@ -1033,16 +968,19 @@
                                 <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                                     <div>
                                         <div class="flex flex-wrap items-center gap-2">
-                                            <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
+                                            <span
+                                                class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
                                                 {{ $comentario->tipoComentario?->nombre ?: 'Comentario' }}
                                             </span>
 
                                             @if ($comentario->es_interno)
-                                                <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700">
+                                                <span
+                                                    class="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700">
                                                     Interno
                                                 </span>
                                             @else
-                                                <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
+                                                <span
+                                                    class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
                                                     Público
                                                 </span>
                                             @endif
@@ -1050,7 +988,8 @@
 
                                         <p class="mt-3 text-sm font-bold text-slate-900">
                                             @if ($comentario->usuario?->persona)
-                                                {{ $comentario->usuario->persona->nombres }} {{ $comentario->usuario->persona->apellidos }}
+                                                {{ $comentario->usuario->persona->nombres }}
+                                                {{ $comentario->usuario->persona->apellidos }}
                                             @else
                                                 {{ $comentario->usuario?->nombre_usuario ?: 'Sistema / sin usuario' }}
                                             @endif
@@ -1061,12 +1000,9 @@
                                         </p>
                                     </div>
 
-                                    <button
-                                        type="button"
-                                        wire:click="eliminarComentario({{ $comentario->id }})"
+                                    <button type="button" wire:click="eliminarComentario({{ $comentario->id }})"
                                         wire:confirm="¿Eliminar este comentario?"
-                                        class="rounded-xl bg-red-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-500"
-                                    >
+                                        class="rounded-xl bg-red-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-500">
                                         Eliminar
                                     </button>
                                 </div>
@@ -1076,7 +1012,8 @@
                                 </p>
                             </article>
                         @empty
-                            <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-500">
+                            <div
+                                class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-500">
                                 Todavía no hay comentarios registrados para este ticket.
                             </div>
                         @endforelse

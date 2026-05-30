@@ -14,11 +14,17 @@ use App\Models\TicketImpacto;
 use App\Models\TicketPrioridad;
 use App\Models\TicketTipo;
 use App\Models\TicketUrgencia;
+use App\Models\TicketEstadoHistorial;
+use App\Models\TicketEvento;
+use App\Models\TipoEventoTicket;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 use Livewire\WithPagination;
+
+#[Layout('layouts.admin')]
 
 class Index extends Component
 {
@@ -29,6 +35,16 @@ class Index extends Component
     public bool $mostrarFormulario = false;
 
     public string $buscar = '';
+
+    public ?int $filtroEstadoId = null;
+
+    public ?int $filtroPrioridadId = null;
+
+    public ?int $filtroOrganizacionId = null;
+
+    public ?string $filtroFechaDesde = null;
+
+    public ?string $filtroFechaHasta = null;
 
     protected string $paginationTheme = 'tailwind';
 
@@ -73,7 +89,20 @@ class Index extends Component
             $datos['es_reabierto'] = false;
             $datos['cantidad_reaperturas'] = 0;
 
-            Ticket::query()->create($datos);
+            $ticket = Ticket::query()->create($datos);
+            $this->registrarHistorialEstadoInicial($ticket);
+
+            $this->registrarEvento(
+                $ticket,
+                'CREADO',
+                'Ticket creado: ' . $ticket->codigo,
+                [
+                    'ticket_id' => $ticket->id,
+                    'codigo' => $ticket->codigo,
+                    'estado_id' => $ticket->estado_id,
+                ]
+            );
+
 
             session()->flash('mensaje', 'Ticket creado correctamente.');
         }
@@ -121,6 +150,45 @@ class Index extends Component
         $this->resetPage();
     }
 
+    public function updatedFiltroEstadoId(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatedFiltroPrioridadId(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatedFiltroOrganizacionId(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatedFiltroFechaDesde(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatedFiltroFechaHasta(): void
+    {
+        $this->resetPage();
+    }
+
+    public function limpiarFiltros(): void
+    {
+        $this->reset([
+            'buscar',
+            'filtroEstadoId',
+            'filtroPrioridadId',
+            'filtroOrganizacionId',
+            'filtroFechaDesde',
+            'filtroFechaHasta',
+        ]);
+
+        $this->resetPage();
+    }
+
     private function generarCodigoTicket(): string
     {
         $ultimoId = (int) Ticket::query()->max('id') + 1;
@@ -128,7 +196,50 @@ class Index extends Component
         return 'TK-' . now()->format('Ymd') . '-' . str_pad((string) $ultimoId, 5, '0', STR_PAD_LEFT);
     }
 
-    #[Layout('layouts.app')]
+    private function registrarHistorialEstadoInicial(Ticket $ticket): void
+    {
+        if (! $ticket->estado_id) {
+            return;
+        }
+
+        TicketEstadoHistorial::query()->create([
+            'ticket_id' => $ticket->id,
+            'estado_anterior_id' => null,
+            'estado_nuevo_id' => $ticket->estado_id,
+            'cambiado_por_usuario_id' => Auth::id(),
+            'comentario' => 'Ticket creado con estado inicial.',
+        ]);
+    }
+
+    private function registrarEvento(
+        Ticket $ticket,
+        string $codigoTipoEvento,
+        string $descripcion,
+        ?array $datos = null
+    ): void {
+        $tipoEvento = TipoEventoTicket::query()
+            ->where('codigo', $codigoTipoEvento)
+            ->first();
+
+        if (! $tipoEvento) {
+            return;
+        }
+
+        $payload = [
+            'ticket_id' => $ticket->id,
+            'tipo_evento_id' => $tipoEvento->id,
+            'usuario_id' => Auth::id(),
+            'descripcion' => $descripcion,
+            'fecha_evento' => now(),
+        ];
+
+        if (Schema::hasColumn('ticket_eventos', 'datos')) {
+            $payload['datos'] = $datos;
+        }
+
+        TicketEvento::query()->create($payload);
+    }
+
     public function render()
     {
         $organizaciones = Organizacion::query()
@@ -223,6 +334,21 @@ class Index extends Component
                             $prioridadQuery->where('nombre', 'like', '%' . $this->buscar . '%');
                         });
                 });
+            })
+            ->when($this->filtroEstadoId, function ($query) {
+                $query->where('estado_id', $this->filtroEstadoId);
+            })
+            ->when($this->filtroPrioridadId, function ($query) {
+                $query->where('prioridad_id', $this->filtroPrioridadId);
+            })
+            ->when($this->filtroOrganizacionId, function ($query) {
+                $query->where('organizacion_id', $this->filtroOrganizacionId);
+            })
+            ->when($this->filtroFechaDesde, function ($query) {
+                $query->whereDate('fecha_apertura', '>=', $this->filtroFechaDesde);
+            })
+            ->when($this->filtroFechaHasta, function ($query) {
+                $query->whereDate('fecha_apertura', '<=', $this->filtroFechaHasta);
             })
             ->orderBy('id', 'desc')
             ->paginate(10);

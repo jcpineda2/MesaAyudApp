@@ -155,7 +155,7 @@ class Show extends Component
                 ->where('ticket_id', $this->ticket->id)
                 ->findOrFail($this->asignacionForm->id);
 
-            $datos['fecha_liberacion'] = $datos['es_activa'] ? null : now();
+            $datos['fecha_liberacion'] = $datos['es_asignacion_actual'] ? null : now();
 
             $asignacion->update($datos);
 
@@ -165,8 +165,8 @@ class Show extends Component
                 [
                     'asignacion_id' => $asignacion->id,
                     'equipo_soporte_id' => $datos['equipo_soporte_id'],
-                    'usuario_asignado_id' => $datos['usuario_asignado_id'],
-                    'es_activa' => $datos['es_activa'],
+                    'tecnico_usuario_id' => $datos['tecnico_usuario_id'],
+                    'es_asignacion_actual' => $datos['es_asignacion_actual'],
                 ]
             );
 
@@ -175,12 +175,12 @@ class Show extends Component
             $asignacion = TicketAsignacion::query()->create([
                 'ticket_id' => $this->ticket->id,
                 'equipo_soporte_id' => $datos['equipo_soporte_id'],
-                'usuario_asignado_id' => $datos['usuario_asignado_id'],
+                'tecnico_usuario_id' => $datos['tecnico_usuario_id'],
                 'asignado_por_usuario_id' => Auth::id(),
-                'observacion' => $datos['observacion'],
                 'fecha_asignacion' => now(),
-                'fecha_liberacion' => $datos['es_activa'] ? null : now(),
-                'es_activa' => $datos['es_activa'],
+                'fecha_liberacion' => $datos['es_asignacion_actual'] ? null : now(),
+                'motivo_liberacion' => $datos['motivo_liberacion'],
+                'es_asignacion_actual' => $datos['es_asignacion_actual'],
             ]);
 
             $this->registrarEvento(
@@ -189,8 +189,8 @@ class Show extends Component
                 [
                     'asignacion_id' => $asignacion->id,
                     'equipo_soporte_id' => $datos['equipo_soporte_id'],
-                    'usuario_asignado_id' => $datos['usuario_asignado_id'],
-                    'es_activa' => $datos['es_activa'],
+                    'tecnico_usuario_id' => $datos['tecnico_usuario_id'],
+                    'es_asignacion_actual' => $datos['es_asignacion_actual'],
                 ]
             );
 
@@ -303,9 +303,8 @@ class Show extends Component
             'ticket_id' => $this->ticket->id,
             'estado_anterior_id' => $estadoAnterior?->id,
             'estado_nuevo_id' => $estadoNuevo->id,
-            'usuario_id' => Auth::id(),
-            'observacion' => $datos['observacion'],
-            'fecha_cambio' => now(),
+            'cambiado_por_usuario_id' => Auth::id(),
+            'comentario' => $datos['observacion'],
         ]);
 
         $this->registrarEvento(
@@ -489,7 +488,7 @@ class Show extends Component
             ->findOrFail($ticketId);
     }
 
-    #[Layout('layouts.app')]
+    #[Layout('layouts.admin')]
     public function render()
     {
         $tiposComentario = TipoComentario::query()
@@ -524,15 +523,14 @@ class Show extends Component
         $asignaciones = TicketAsignacion::query()
             ->with([
                 'equipoSoporte',
-                'usuarioAsignado',
-                'usuarioAsignado.persona',
+                'tecnico',
+                'tecnico.persona',
                 'asignadoPor',
                 'asignadoPor.persona',
             ])
             ->where('ticket_id', $this->ticket->id)
             ->orderBy('created_at', 'desc')
             ->get();
-
         $estados = TicketEstado::query()
             ->where('es_activo', true)
             ->orderBy('orden')
@@ -542,11 +540,11 @@ class Show extends Component
             ->with([
                 'estadoAnterior',
                 'estadoNuevo',
-                'usuario',
-                'usuario.persona',
+                'cambiadoPor',
+                'cambiadoPor.persona',
             ])
             ->where('ticket_id', $this->ticket->id)
-            ->orderBy('fecha_cambio', 'desc')
+            ->orderBy('created_at', 'desc')
             ->get();
 
         $eventos = TicketEvento::query()

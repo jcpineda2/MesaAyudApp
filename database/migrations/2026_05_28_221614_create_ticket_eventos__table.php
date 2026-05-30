@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('ticket_eventos_', function (Blueprint $table) {
+        Schema::create('ticket_eventos', function (Blueprint $table) {
             $table->id();
             $table
                 ->foreignId('ticket_id')
