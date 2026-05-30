@@ -22,8 +22,9 @@ return new class extends Migration
                 ->cascadeOnDelete()->nullable();
 
             $table->foreignId('departamento_padre_id')
+                ->nullable()
                 ->constrained('departamentos')
-                ->cascadeOnDelete()->nullable();
+                ->cascadeOnDelete();
 
             $table->string('nombre')->nullable();
             $table->string('descripcion')->nullable();

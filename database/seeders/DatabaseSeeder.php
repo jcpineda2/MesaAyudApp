@@ -26,10 +26,10 @@ class DatabaseSeeder extends Seeder
             TipoEventoTicketSeeder::class,
 
             RolBaseSeeder::class,
-            RolBaseSeeder::class,
             PermisoSeeder::class,
             RolPermisoSeeder::class,
             SuperAdministradorSeeder::class,
+            MesaAyudaDemoSeeder::class,
         ]);
     }
 }

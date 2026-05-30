@@ -16,8 +16,6 @@ class TicketCategoriaForm extends Form
 
     public string $nombre = '';
 
-    public ?string $descripcion = null;
-
     public int $nivel = 1;
 
     public bool $es_activa = true;
@@ -41,17 +39,14 @@ class TicketCategoriaForm extends Form
                 'string',
                 'max:150',
                 Rule::unique('ticket_categorias', 'nombre')
-                    ->where(fn ($query) => $query
-                        ->where('organizacion_id', $this->organizacion_id)
-                        ->where('categoria_padre_id', $this->categoria_padre_id)
+                    ->where(
+                        fn($query) => $query
+                            ->where('organizacion_id', $this->organizacion_id)
+                            ->where('categoria_padre_id', $this->categoria_padre_id)
                     )
                     ->ignore($this->id),
             ],
-            'descripcion' => [
-                'nullable',
-                'string',
-                'max:1000',
-            ],
+
             'nivel' => [
                 'required',
                 'integer',
@@ -70,7 +65,6 @@ class TicketCategoriaForm extends Form
             'organizacion_id' => 'organización',
             'categoria_padre_id' => 'categoría superior',
             'nombre' => 'nombre',
-            'descripcion' => 'descripción',
             'nivel' => 'nivel',
             'es_activa' => 'estado',
         ];
@@ -82,7 +76,6 @@ class TicketCategoriaForm extends Form
         $this->organizacion_id = $ticketCategoria->organizacion_id;
         $this->categoria_padre_id = $ticketCategoria->categoria_padre_id;
         $this->nombre = $ticketCategoria->nombre;
-        $this->descripcion = $ticketCategoria->descripcion;
         $this->nivel = (int) $ticketCategoria->nivel;
         $this->es_activa = (bool) $ticketCategoria->es_activa;
     }
@@ -95,7 +88,6 @@ class TicketCategoriaForm extends Form
         $this->organizacion_id = null;
         $this->categoria_padre_id = null;
         $this->nombre = '';
-        $this->descripcion = null;
         $this->nivel = 1;
         $this->es_activa = true;
     }

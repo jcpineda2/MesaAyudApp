@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -31,15 +30,6 @@ class Usuario extends Authenticatable
         'ultimo_acceso'
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
 
     /**
      * Get the attributes that should be cast.
@@ -54,6 +44,13 @@ class Usuario extends Authenticatable
             'password' => 'hashed',
             'es_activo' => 'boolean',
         ];
+    }
+
+    public function puede(string $permiso): bool
+    {
+        [$modulo, $accion] = explode('.', $permiso);
+
+        return $this->tienePermiso($modulo, $accion);
     }
 
     public function persona(): BelongsTo
@@ -88,5 +85,35 @@ class Usuario extends Authenticatable
     public function eventosTicket(): HasMany
     {
         return $this->hasMany(TicketEvento::class);
+    }
+
+    public function tieneRol(string $nombreRol): bool
+    {
+        return $this->roles()
+            ->where('nombre_rol', $nombreRol)
+            ->where('es_activo', true)
+            ->exists();
+    }
+
+    public function esSuperAdministrador(): bool
+    {
+        return $this->tieneRol('Super Administrador');
+    }
+
+    public function tienePermiso(string $modulo, string $accion): bool
+    {
+        if ($this->esSuperAdministrador()) {
+            return true;
+        }
+
+        return $this->roles()
+            ->where('roles.es_activo', true)
+            ->whereHas('permisos', function ($query) use ($modulo, $accion) {
+                $query
+                    ->where('modulo', $modulo)
+                    ->where('accion', $accion)
+                    ->where('permisos.es_activo', true);
+            })
+            ->exists();
     }
 }

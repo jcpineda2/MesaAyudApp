@@ -13,14 +13,14 @@ return new class extends Migration
     {
         Schema::create('sedes', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre_sede')->unique();
+            $table->string('nombre')->unique();
             $table->foreignId('organizacion_id')
                 ->constrained('organizaciones')
-                ->cascadeOnDelete();
+                ->restrictOnDelete();
             $table->string('direccion')->nullable();
-            $table->string('telefono');
+            $table->string('telefono')->nullable();
             $table->string('email')->nullable();
-            $table->boolean('es_principal');
+            $table->boolean('es_principal')->default(false);
             $table->boolean('es_activa')->default(true);
             $table->timestamps();
         });

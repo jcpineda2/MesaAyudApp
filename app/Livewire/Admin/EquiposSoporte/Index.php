@@ -11,6 +11,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Component;
 use Livewire\WithPagination;
 
+#[Layout('layouts.admin')]
 class Index extends Component
 {
     use WithPagination;
@@ -95,7 +96,6 @@ class Index extends Component
         $this->resetPage();
     }
 
-    #[Layout('layouts.admin')]
     public function render()
     {
         $organizaciones = Organizacion::query()

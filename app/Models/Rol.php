@@ -12,6 +12,7 @@ class Rol extends Model
 
     protected $fillable = [
         'nombre_rol',
+        'es_sistema',
         'es_activo'
     ];
 
@@ -19,13 +20,14 @@ class Rol extends Model
     {
         return [
             'es_activo' => 'boolean',
+            'es_sistema' => 'boolean',
         ];
     }
 
-    protected function nombre_rol(): Attribute
+    protected function nombreRol(): Attribute
     {
         return Attribute::make(
-            get: fn(string $value) => ucfirst($value),
+            set: fn(string $value) => trim($value),
         );
     }
 
@@ -46,8 +48,6 @@ class Rol extends Model
             'usuario_rol',
             'rol_id',
             'usuario_id'
-        )
-            ->withPivot('organizacion_id')
-            ->withTimestamps();
+        )->withTimestamps();
     }
 }

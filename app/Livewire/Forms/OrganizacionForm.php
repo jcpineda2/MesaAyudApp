@@ -12,17 +12,9 @@ class OrganizacionForm extends Form
 
     public string $nombre = '';
 
-    public ?string $razon_social = null;
-
-    public ?string $ruc = null;
-
     public ?string $email = null;
 
     public ?string $telefono = null;
-
-    public ?string $sitio_web = null;
-
-    public ?string $direccion = null;
 
     public bool $es_activa = true;
 
@@ -35,17 +27,7 @@ class OrganizacionForm extends Form
                 'max:150',
                 Rule::unique('organizaciones', 'nombre')->ignore($this->id),
             ],
-            'razon_social' => [
-                'nullable',
-                'string',
-                'max:180',
-            ],
-            'ruc' => [
-                'nullable',
-                'string',
-                'max:30',
-                Rule::unique('organizaciones', 'ruc')->ignore($this->id),
-            ],
+
             'email' => [
                 'nullable',
                 'email',
@@ -55,16 +37,6 @@ class OrganizacionForm extends Form
                 'nullable',
                 'string',
                 'max:50',
-            ],
-            'sitio_web' => [
-                'nullable',
-                'string',
-                'max:180',
-            ],
-            'direccion' => [
-                'nullable',
-                'string',
-                'max:255',
             ],
             'es_activa' => [
                 'boolean',
@@ -76,12 +48,8 @@ class OrganizacionForm extends Form
     {
         return [
             'nombre' => 'nombre',
-            'razon_social' => 'razón social',
-            'ruc' => 'RUC',
             'email' => 'correo electrónico',
             'telefono' => 'teléfono',
-            'sitio_web' => 'sitio web',
-            'direccion' => 'dirección',
             'es_activa' => 'estado',
         ];
     }
@@ -90,12 +58,8 @@ class OrganizacionForm extends Form
     {
         $this->id = $organizacion->id;
         $this->nombre = $organizacion->nombre;
-        $this->razon_social = $organizacion->razon_social;
-        $this->ruc = $organizacion->ruc;
         $this->email = $organizacion->email;
         $this->telefono = $organizacion->telefono;
-        $this->sitio_web = $organizacion->sitio_web;
-        $this->direccion = $organizacion->direccion;
         $this->es_activa = (bool) $organizacion->es_activa;
     }
 
@@ -105,12 +69,8 @@ class OrganizacionForm extends Form
 
         $this->id = null;
         $this->nombre = '';
-        $this->razon_social = null;
-        $this->ruc = null;
         $this->email = null;
         $this->telefono = null;
-        $this->sitio_web = null;
-        $this->direccion = null;
         $this->es_activa = true;
     }
 }

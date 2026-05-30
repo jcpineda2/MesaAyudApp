@@ -50,16 +50,6 @@
                 @enderror
             </div>
 
-            <label class="flex items-center gap-3 text-sm font-semibold text-slate-600">
-                <input
-                    type="checkbox"
-                    wire:model="remember"
-                    class="h-4 w-4 rounded border-slate-300"
-                >
-
-                Recordar sesión
-            </label>
-
             <button
                 type="submit"
                 class="w-full rounded-2xl bg-slate-900 px-4 py-3 text-sm font-bold text-white transition hover:bg-slate-800"

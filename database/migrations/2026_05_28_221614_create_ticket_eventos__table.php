@@ -31,6 +31,9 @@ return new class extends Migration
 
             $table->text('descripcion');
 
+            $table->json('datos')->nullable();
+            $table->timestamp('fecha_evento')->nullable();
+
             $table->timestamps();
         });
     }
@@ -40,6 +43,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('ticket_eventos_');
+        Schema::dropIfExists('ticket_eventos');
     }
 };

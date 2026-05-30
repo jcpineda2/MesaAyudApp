@@ -27,6 +27,7 @@ use Livewire\Component;
 use Livewire\WithFileUploads;
 use Illuminate\Support\Facades\Schema;
 
+#[Layout('layouts.admin')]
 class Show extends Component
 {
     use WithFileUploads;
@@ -374,12 +375,11 @@ class Show extends Component
 
         $archivo = Archivo::query()->create([
             'nombre_original' => $nombreOriginal,
-            'nombre_guardado' => $nombreGuardado,
+            'nombre_almacenado' => $nombreGuardado,
             'ruta' => $ruta,
-            'disco' => 'public',
             'mime_type' => $mimeType,
             'extension' => $extension,
-            'tamanio_bytes' => $tamanioBytes,
+            'tamano_bytes' => $tamanioBytes,
             'subido_por_usuario_id' => Auth::id(),
         ]);
 
@@ -424,9 +424,9 @@ class Show extends Component
                 if (! $sigueRelacionado) {
                     if (
                         $archivo->ruta &&
-                        Storage::disk($archivo->disco ?: 'public')->exists($archivo->ruta)
+                        Storage::disk('public')->exists($archivo->ruta)
                     ) {
-                        Storage::disk($archivo->disco ?: 'public')->delete($archivo->ruta);
+                        Storage::disk('public')->delete($archivo->ruta);
                     }
 
                     $archivo->delete();
@@ -488,7 +488,6 @@ class Show extends Component
             ->findOrFail($ticketId);
     }
 
-    #[Layout('layouts.admin')]
     public function render()
     {
         $tiposComentario = TipoComentario::query()

@@ -478,13 +478,9 @@
                                         </p>
 
                                         <p class="mt-1 text-xs font-semibold text-slate-500">
-                                            {{ $historial->fecha_cambio?->format('d/m/Y H:i') }}
-                                        </p>
-
-                                        @if ($historial->observacion)
-                                            <p class="mt-4 whitespace-pre-line text-sm leading-7 text-slate-700">
-                                                {{ $historial->observacion }}
-                                            </p>
+                                            {{ $historial->created_at?->format('d/m/Y H:i') }} </p>
+                                        @if ($historial->comentario)
+                                            {{ $historial->comentario }}
                                         @endif
                                     </div>
                                 </div>
@@ -620,7 +616,7 @@
                                         @endforeach
                                     </select>
 
-                                    @error('asignacionForm.usuario_asignado_id')
+                                    @error('asignacionForm.tecnico_usuario_id')
                                         <p class="mt-2 text-sm font-semibold text-red-600">{{ $message }}</p>
                                     @enderror
                                 </div>
@@ -826,7 +822,7 @@
                                         <span>·</span>
 
                                         <span>
-                                            {{ number_format(($ticketArchivo->archivo?->tamanio_bytes ?? 0) / 1024, 2, ',', '.') }}
+                                            {{ number_format(($ticketArchivo->archivo?->tamano_bytes ?? 0) / 1024, 2, ',', '.') }}
                                             KB
                                         </span>
 

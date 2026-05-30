@@ -14,7 +14,18 @@ class TicketEvento extends Model
         'tipo_evento_id',
         'usuario_id',
         'descripcion',
+        'datos',
+        'fecha_evento',
     ];
+
+
+    protected function casts(): array
+    {
+        return [
+            'datos' => 'array',
+            'fecha_evento' => 'datetime',
+        ];
+    }
 
     public function ticket(): BelongsTo
     {

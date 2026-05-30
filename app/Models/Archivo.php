@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Archivo extends Model
 {
@@ -22,9 +21,12 @@ class Archivo extends Model
         'subido_por_usuario_id',
     ];
 
-    protected $casts = [
-        'tamano_bytes' => 'integer',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'tamano_bytes' => 'integer',
+        ];
+    }
 
     public function subidoPor(): BelongsTo
     {
@@ -50,5 +52,4 @@ class Archivo extends Model
             'ticket_comentario_id'
         )->withTimestamps();
     }
-
 }

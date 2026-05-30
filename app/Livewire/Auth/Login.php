@@ -3,15 +3,15 @@
 namespace App\Livewire\Auth;
 
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Layout;
 use Livewire\Component;
 
+#[Layout('layouts.guest')]
 class Login extends Component
 {
     public string $nombre_usuario = '';
 
     public string $password = '';
-
-    public bool $remember = false;
 
     public function ingresar(): void
     {
@@ -26,22 +26,30 @@ class Login extends Component
         $credenciales = [
             'nombre_usuario' => $this->nombre_usuario,
             'password' => $this->password,
+            'es_activo' => true,
         ];
 
-        if (! Auth::attempt($credenciales, $this->remember)) {
-            $this->addError('nombre_usuario', 'Las credenciales ingresadas no son correctas.');
+        if (! Auth::attempt($credenciales, false)) {
+            $this->addError('nombre_usuario', 'Las credenciales ingresadas no son correctas o el usuario está inactivo.');
 
             return;
         }
 
         request()->session()->regenerate();
 
+        $usuario = Auth::user();
+
+        if ($usuario) {
+            $usuario->forceFill([
+                'ultimo_acceso' => now(),
+            ])->save();
+        }
+
         $this->redirectRoute('admin.tickets.index', navigate: true);
     }
 
     public function render()
     {
-        return view('livewire.auth.login')
-            ->layout('layouts.guest');
+        return view('livewire.auth.login');
     }
 }

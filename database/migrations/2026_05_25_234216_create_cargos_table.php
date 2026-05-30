@@ -14,11 +14,12 @@ return new class extends Migration
         Schema::create('cargos', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('organzacion_id')
+            $table->foreignId('organizacion_id')
                 ->constrained('organizaciones')
                 ->cascadeOnDelete()->nullable();
 
-            $table->string('nombre_cargo');
+            $table->string('nombre');
+            $table->text('descripcion')->nullable();
             $table->boolean('es_activo')->default(true);
 
             $table->timestamps();
