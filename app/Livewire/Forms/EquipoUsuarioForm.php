@@ -43,6 +43,30 @@ class EquipoUsuarioForm extends Form
         ];
     }
 
+    public function messages(): array
+    {
+        return [
+            'required' => 'Debe completar el campo :attribute.',
+            'integer' => 'El campo :attribute debe ser un número entero válido.',
+            'exists' => 'El valor seleccionado para :attribute no es válido.',
+            'string' => 'El campo :attribute debe ser texto.',
+            'email' => 'Debe ingresar un correo electrónico válido.',
+            'boolean' => 'El campo :attribute debe ser verdadero o falso.',
+            'array' => 'El campo :attribute debe ser una lista válida.',
+            'min' => 'El campo :attribute debe ser como mínimo :min.',
+            'max' => 'El campo :attribute no debe superar :max caracteres.',
+            'unique' => 'Ya existe un registro con este :attribute.',
+            'confirmed' => 'La confirmación de :attribute no coincide.',
+            'file' => 'Debe subir un archivo válido.',
+            'not_in' => 'El campo :attribute no puede seleccionarse a sí mismo.',
+            'equipo_soporte_id.required' => 'Debe seleccionar un equipo de soporte.',
+            'equipo_soporte_id.exists' => 'El equipo de soporte seleccionado no existe o no está disponible.',
+            'usuario_id.required' => 'Debe seleccionar un usuario.',
+            'usuario_id.exists' => 'El usuario seleccionado no existe o no está disponible.',
+            'usuario_id.unique' => 'Este usuario ya pertenece al equipo de soporte seleccionado.',
+        ];
+    }
+
     public function validationAttributes(): array
     {
         return [

@@ -99,6 +99,44 @@ class TicketForm extends Form
         ];
     }
 
+    public function messages(): array
+    {
+        return [
+            'required' => 'Debe completar el campo :attribute.',
+            'integer' => 'El campo :attribute debe ser un número entero válido.',
+            'exists' => 'El valor seleccionado para :attribute no es válido.',
+            'string' => 'El campo :attribute debe ser texto.',
+            'email' => 'Debe ingresar un correo electrónico válido.',
+            'boolean' => 'El campo :attribute debe ser verdadero o falso.',
+            'array' => 'El campo :attribute debe ser una lista válida.',
+            'min' => 'El campo :attribute debe ser como mínimo :min.',
+            'max' => 'El campo :attribute no debe superar :max caracteres.',
+            'unique' => 'Ya existe un registro con este :attribute.',
+            'confirmed' => 'La confirmación de :attribute no coincide.',
+            'file' => 'Debe subir un archivo válido.',
+            'not_in' => 'El campo :attribute no puede seleccionarse a sí mismo.',
+            'organizacion_id.required' => 'Debe seleccionar una organización.',
+            'organizacion_id.exists' => 'La organización seleccionada no existe o no está disponible.',
+            'sede_id.exists' => 'La sede seleccionada no existe o no está disponible.',
+            'departamento_id.exists' => 'El departamento seleccionado no existe o no está disponible.',
+            'solicitante_persona_id.required' => 'Debe seleccionar la persona solicitante.',
+            'solicitante_persona_id.exists' => 'La persona solicitante seleccionada no existe o no está disponible.',
+            'tipo_id.required' => 'Debe seleccionar el tipo de ticket.',
+            'tipo_id.exists' => 'El tipo de ticket seleccionado no existe o no está disponible.',
+            'categoria_id.exists' => 'La categoría seleccionada no existe o no está disponible.',
+            'estado_id.required' => 'Debe seleccionar el estado inicial del ticket.',
+            'estado_id.exists' => 'El estado seleccionado no existe o no está disponible.',
+            'prioridad_id.required' => 'Debe seleccionar la prioridad del ticket.',
+            'prioridad_id.exists' => 'La prioridad seleccionada no existe o no está disponible.',
+            'impacto_id.exists' => 'El impacto seleccionado no existe o no está disponible.',
+            'urgencia_id.exists' => 'La urgencia seleccionada no existe o no está disponible.',
+            'asunto.required' => 'Debe ingresar el asunto del ticket.',
+            'asunto.max' => 'El asunto no debe superar :max caracteres.',
+            'descripcion.required' => 'Debe ingresar la descripción del ticket.',
+            'descripcion.max' => 'La descripción del ticket no debe superar :max caracteres.',
+        ];
+    }
+
     public function validationAttributes(): array
     {
         return [

@@ -64,6 +64,31 @@ class DepartamentoForm extends Form
         ];
     }
 
+    public function messages(): array
+    {
+        return [
+            'required' => 'Debe completar el campo :attribute.',
+            'integer' => 'El campo :attribute debe ser un número entero válido.',
+            'exists' => 'El valor seleccionado para :attribute no es válido.',
+            'string' => 'El campo :attribute debe ser texto.',
+            'email' => 'Debe ingresar un correo electrónico válido.',
+            'boolean' => 'El campo :attribute debe ser verdadero o falso.',
+            'array' => 'El campo :attribute debe ser una lista válida.',
+            'min' => 'El campo :attribute debe ser como mínimo :min.',
+            'max' => 'El campo :attribute no debe superar :max caracteres.',
+            'unique' => 'Ya existe un registro con este :attribute.',
+            'confirmed' => 'La confirmación de :attribute no coincide.',
+            'file' => 'Debe subir un archivo válido.',
+            'not_in' => 'El campo :attribute no puede seleccionarse a sí mismo.',
+            'organizacion_id.required' => 'Debe seleccionar una organización.',
+            'sede_id.exists' => 'La sede seleccionada no existe o no está disponible.',
+            'departamento_padre_id.exists' => 'El departamento superior seleccionado no existe o no está disponible.',
+            'departamento_padre_id.not_in' => 'Un departamento no puede ser superior de sí mismo.',
+            'nombre.required' => 'Debe ingresar el nombre del departamento.',
+            'nombre.unique' => 'Ya existe un departamento con ese nombre para la organización, sede y dependencia superior seleccionadas.',
+        ];
+    }
+
     public function validationAttributes(): array
     {
         return [

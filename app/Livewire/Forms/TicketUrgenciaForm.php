@@ -51,6 +51,31 @@ class TicketUrgenciaForm extends Form
         ];
     }
 
+    public function messages(): array
+    {
+        return [
+            'required' => 'Debe completar el campo :attribute.',
+            'integer' => 'El campo :attribute debe ser un número entero válido.',
+            'exists' => 'El valor seleccionado para :attribute no es válido.',
+            'string' => 'El campo :attribute debe ser texto.',
+            'email' => 'Debe ingresar un correo electrónico válido.',
+            'boolean' => 'El campo :attribute debe ser verdadero o falso.',
+            'array' => 'El campo :attribute debe ser una lista válida.',
+            'min' => 'El campo :attribute debe ser como mínimo :min.',
+            'max' => 'El campo :attribute no debe superar :max caracteres.',
+            'unique' => 'Ya existe un registro con este :attribute.',
+            'confirmed' => 'La confirmación de :attribute no coincide.',
+            'file' => 'Debe subir un archivo válido.',
+            'not_in' => 'El campo :attribute no puede seleccionarse a sí mismo.',
+            'codigo.required' => 'Debe ingresar el código de la urgencia.',
+            'codigo.unique' => 'Ya existe una urgencia con ese código.',
+            'nombre.required' => 'Debe ingresar el nombre de la urgencia.',
+            'nivel.required' => 'Debe ingresar el nivel de la urgencia.',
+            'nivel.min' => 'El nivel de la urgencia debe ser como mínimo :min.',
+            'nivel.max' => 'El nivel de la urgencia no debe ser mayor a :max.',
+        ];
+    }
+
     public function validationAttributes(): array
     {
         return [

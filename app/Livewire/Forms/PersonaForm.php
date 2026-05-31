@@ -79,6 +79,34 @@ class PersonaForm extends Form
         ];
     }
 
+    public function messages(): array
+    {
+        return [
+            'required' => 'Debe completar el campo :attribute.',
+            'integer' => 'El campo :attribute debe ser un número entero válido.',
+            'exists' => 'El valor seleccionado para :attribute no es válido.',
+            'string' => 'El campo :attribute debe ser texto.',
+            'email' => 'Debe ingresar un correo electrónico válido.',
+            'boolean' => 'El campo :attribute debe ser verdadero o falso.',
+            'array' => 'El campo :attribute debe ser una lista válida.',
+            'min' => 'El campo :attribute debe ser como mínimo :min.',
+            'max' => 'El campo :attribute no debe superar :max caracteres.',
+            'unique' => 'Ya existe un registro con este :attribute.',
+            'confirmed' => 'La confirmación de :attribute no coincide.',
+            'file' => 'Debe subir un archivo válido.',
+            'not_in' => 'El campo :attribute no puede seleccionarse a sí mismo.',
+            'organizacion_id.required' => 'Debe seleccionar una organización.',
+            'numero_documento.required' => 'Debe ingresar el número de documento.',
+            'numero_documento.unique' => 'Ya existe una persona registrada con ese número de documento.',
+            'nombres.required' => 'Debe ingresar los nombres de la persona.',
+            'apellidos.required' => 'Debe ingresar los apellidos de la persona.',
+            'email.email' => 'Debe ingresar un correo electrónico válido.',
+            'email.unique' => 'Ya existe una persona registrada con ese correo electrónico.',
+            'departamento_id.exists' => 'El departamento seleccionado no existe o no está disponible.',
+            'cargo_id.exists' => 'El cargo seleccionado no existe o no está disponible.',
+        ];
+    }
+
     public function validationAttributes(): array
     {
         return [

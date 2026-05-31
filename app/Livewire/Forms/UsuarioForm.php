@@ -55,6 +55,36 @@ class UsuarioForm extends Form
         ];
     }
 
+    public function messages(): array
+    {
+        return [
+            'required' => 'Debe completar el campo :attribute.',
+            'integer' => 'El campo :attribute debe ser un número entero válido.',
+            'exists' => 'El valor seleccionado para :attribute no es válido.',
+            'string' => 'El campo :attribute debe ser texto.',
+            'email' => 'Debe ingresar un correo electrónico válido.',
+            'boolean' => 'El campo :attribute debe ser verdadero o falso.',
+            'array' => 'El campo :attribute debe ser una lista válida.',
+            'min' => 'El campo :attribute debe ser como mínimo :min.',
+            'max' => 'El campo :attribute no debe superar :max caracteres.',
+            'unique' => 'Ya existe un registro con este :attribute.',
+            'confirmed' => 'La confirmación de :attribute no coincide.',
+            'file' => 'Debe subir un archivo válido.',
+            'not_in' => 'El campo :attribute no puede seleccionarse a sí mismo.',
+            'persona_id.required' => 'Debe seleccionar la persona vinculada al usuario.',
+            'persona_id.exists' => 'La persona seleccionada no existe o no está disponible.',
+            'persona_id.unique' => 'La persona seleccionada ya tiene un usuario asignado.',
+            'nombre_usuario.required' => 'Debe ingresar el nombre de usuario.',
+            'nombre_usuario.unique' => 'Ya existe un usuario con ese nombre de usuario.',
+            'email.required' => 'Debe ingresar el correo electrónico del usuario.',
+            'email.email' => 'Debe ingresar un correo electrónico válido.',
+            'email.unique' => 'Ya existe un usuario con ese correo electrónico.',
+            'password.required' => 'Debe ingresar la contraseña.',
+            'password.min' => 'La contraseña debe tener al menos :min caracteres.',
+            'password.confirmed' => 'La confirmación de contraseña no coincide.',
+        ];
+    }
+
     public function validationAttributes(): array
     {
         return [

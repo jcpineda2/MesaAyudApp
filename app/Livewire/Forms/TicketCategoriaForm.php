@@ -59,6 +59,33 @@ class TicketCategoriaForm extends Form
         ];
     }
 
+    public function messages(): array
+    {
+        return [
+            'required' => 'Debe completar el campo :attribute.',
+            'integer' => 'El campo :attribute debe ser un número entero válido.',
+            'exists' => 'El valor seleccionado para :attribute no es válido.',
+            'string' => 'El campo :attribute debe ser texto.',
+            'email' => 'Debe ingresar un correo electrónico válido.',
+            'boolean' => 'El campo :attribute debe ser verdadero o falso.',
+            'array' => 'El campo :attribute debe ser una lista válida.',
+            'min' => 'El campo :attribute debe ser como mínimo :min.',
+            'max' => 'El campo :attribute no debe superar :max caracteres.',
+            'unique' => 'Ya existe un registro con este :attribute.',
+            'confirmed' => 'La confirmación de :attribute no coincide.',
+            'file' => 'Debe subir un archivo válido.',
+            'not_in' => 'El campo :attribute no puede seleccionarse a sí mismo.',
+            'organizacion_id.required' => 'Debe seleccionar una organización.',
+            'categoria_padre_id.exists' => 'La categoría superior seleccionada no existe o no está disponible.',
+            'categoria_padre_id.not_in' => 'Una categoría no puede ser superior de sí misma.',
+            'nombre.required' => 'Debe ingresar el nombre de la categoría.',
+            'nombre.unique' => 'Ya existe una categoría con ese nombre en la organización y categoría superior seleccionadas.',
+            'nivel.required' => 'Debe ingresar el nivel de la categoría.',
+            'nivel.min' => 'El nivel de la categoría debe ser como mínimo :min.',
+            'nivel.max' => 'El nivel de la categoría no debe ser mayor a :max.',
+        ];
+    }
+
     public function validationAttributes(): array
     {
         return [
