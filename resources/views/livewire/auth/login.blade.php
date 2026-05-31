@@ -6,7 +6,7 @@
         <div class="grid w-full gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <section class="hidden lg:block">
                 <div class="inline-flex rounded-full border border-white/10 bg-white/10 px-4 py-2 text-xs font-black uppercase tracking-[0.24em] text-blue-100 backdrop-blur">
-                    Mesa de ayuda institucional
+                    Mesa de ayuda Corporativo
                 </div>
 
                 <h1 class="mt-6 max-w-2xl text-5xl font-black leading-tight tracking-tight text-white">
