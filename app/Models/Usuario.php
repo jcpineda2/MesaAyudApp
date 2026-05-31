@@ -39,7 +39,6 @@ class Usuario extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
             'ultimo_acceso' => 'datetime',
             'password' => 'hashed',
             'es_activo' => 'boolean',
@@ -102,6 +101,10 @@ class Usuario extends Authenticatable
 
     public function tienePermiso(string $modulo, string $accion): bool
     {
+        if (! $this->es_activo) {
+            return false;
+        }
+
         if ($this->esSuperAdministrador()) {
             return true;
         }
@@ -110,8 +113,8 @@ class Usuario extends Authenticatable
             ->where('roles.es_activo', true)
             ->whereHas('permisos', function ($query) use ($modulo, $accion) {
                 $query
-                    ->where('modulo', $modulo)
-                    ->where('accion', $accion)
+                    ->where('permisos.modulo', $modulo)
+                    ->where('permisos.accion', $accion)
                     ->where('permisos.es_activo', true);
             })
             ->exists();

@@ -36,7 +36,8 @@
                     </h2>
                 </div>
 
-                <form wire:submit="guardar" class="space-y-5">
+                @can('usuarios.asignar_roles')
+                    <form wire:submit="guardar" class="space-y-5">
                     <input type="hidden" wire:model="form.usuario_id">
 
                     <div>
@@ -92,7 +93,8 @@
                             Guardar roles
                         </button>
                     </div>
-                </form>
+                    </form>
+                @endcan
             </section>
         @endif
 
@@ -171,22 +173,24 @@
 
                                 <td class="py-4 text-right">
                                     <div class="flex justify-end gap-2">
-                                        <button
-                                            type="button"
-                                            wire:click="asignar({{ $usuario->id }})"
-                                            class="rounded-xl bg-slate-900 px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-800"
-                                        >
-                                            Asignar
-                                        </button>
+                                        @can('usuarios.asignar_roles')
+                                            <button
+                                                type="button"
+                                                wire:click="asignar({{ $usuario->id }})"
+                                                class="rounded-xl bg-slate-900 px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-800"
+                                            >
+                                                Asignar
+                                            </button>
 
-                                        <button
-                                            type="button"
-                                            wire:click="quitarRoles({{ $usuario->id }})"
-                                            wire:confirm="¿Quitar todos los roles de este usuario?"
-                                            class="rounded-xl bg-red-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-500"
-                                        >
-                                            Quitar roles
-                                        </button>
+                                            <button
+                                                type="button"
+                                                wire:click="quitarRoles({{ $usuario->id }})"
+                                                wire:confirm="¿Quitar todos los roles de este usuario?"
+                                                class="rounded-xl bg-red-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-500"
+                                            >
+                                                Quitar roles
+                                            </button>
+                                        @endcan
                                     </div>
                                 </td>
                             </tr>

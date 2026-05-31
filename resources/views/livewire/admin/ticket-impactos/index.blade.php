@@ -16,13 +16,15 @@
                     </p>
                 </div>
 
-                <button
-                    type="button"
-                    wire:click="crear"
-                    class="inline-flex items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800"
-                >
-                    Nuevo impacto
-                </button>
+                @can('catalogos.crear')
+                    <button
+                        type="button"
+                        wire:click="crear"
+                        class="inline-flex items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800"
+                    >
+                        Nuevo impacto
+                    </button>
+                @endcan
             </div>
         </header>
 
@@ -143,12 +145,25 @@
                             Cancelar
                         </button>
 
-                        <button
-                            type="submit"
-                            class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800"
-                        >
-                            Guardar
-                        </button>
+                        @if ($form->id ?? false)
+                            @can('catalogos.editar')
+                            <button
+                                type="submit"
+                                class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800"
+                            >
+                                Guardar
+                            </button>
+                            @endcan
+                        @else
+                            @can('catalogos.crear')
+                            <button
+                                type="submit"
+                                class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800"
+                            >
+                                Guardar
+                            </button>
+                            @endcan
+                        @endif
                     </div>
                 </form>
             </section>
@@ -220,22 +235,26 @@
 
                                 <td class="py-4 text-right">
                                     <div class="flex justify-end gap-2">
-                                        <button
-                                            type="button"
-                                            wire:click="editar({{ $ticketImpacto->id }})"
-                                            class="rounded-xl bg-slate-900 px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-800"
-                                        >
-                                            Editar
-                                        </button>
+                                        @can('catalogos.editar')
+                                            <button
+                                                type="button"
+                                                wire:click="editar({{ $ticketImpacto->id }})"
+                                                class="rounded-xl bg-slate-900 px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-800"
+                                            >
+                                                Editar
+                                            </button>
+                                        @endcan
 
-                                        <button
-                                            type="button"
-                                            wire:click="eliminar({{ $ticketImpacto->id }})"
-                                            wire:confirm="¿Eliminar este impacto?"
-                                            class="rounded-xl bg-red-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-500"
-                                        >
-                                            Eliminar
-                                        </button>
+                                        @can('catalogos.eliminar')
+                                            <button
+                                                type="button"
+                                                wire:click="eliminar({{ $ticketImpacto->id }})"
+                                                wire:confirm="¿Eliminar este impacto?"
+                                                class="rounded-xl bg-red-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-500"
+                                            >
+                                                Eliminar
+                                            </button>
+                                        @endcan
                                     </div>
                                 </td>
                             </tr>

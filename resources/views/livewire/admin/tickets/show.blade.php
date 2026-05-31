@@ -57,53 +57,59 @@
                     Estado
                 </button>
 
-                <button type="button" wire:click="cambiarSeccion('asignaciones')" @class([
-                    'rounded-2xl px-4 py-2.5 text-sm font-bold transition',
-                    'bg-slate-900 text-white' => $seccionActiva === 'asignaciones',
-                    'text-slate-600 hover:bg-slate-100' => $seccionActiva !== 'asignaciones',
-                ])>
-                    Asignaciones
-
-                    <span @class([
-                        'ml-1 rounded-full px-2 py-0.5 text-xs',
-                        'bg-white/20 text-white' => $seccionActiva === 'asignaciones',
-                        'bg-slate-200 text-slate-700' => $seccionActiva !== 'asignaciones',
+                @can('asignaciones.ver')
+                    <button type="button" wire:click="cambiarSeccion('asignaciones')" @class([
+                        'rounded-2xl px-4 py-2.5 text-sm font-bold transition',
+                        'bg-slate-900 text-white' => $seccionActiva === 'asignaciones',
+                        'text-slate-600 hover:bg-slate-100' => $seccionActiva !== 'asignaciones',
                     ])>
-                        {{ $asignaciones->count() }}
-                    </span>
-                </button>
+                        Asignaciones
 
-                <button type="button" wire:click="cambiarSeccion('adjuntos')" @class([
-                    'rounded-2xl px-4 py-2.5 text-sm font-bold transition',
-                    'bg-slate-900 text-white' => $seccionActiva === 'adjuntos',
-                    'text-slate-600 hover:bg-slate-100' => $seccionActiva !== 'adjuntos',
-                ])>
-                    Adjuntos
+                        <span @class([
+                            'ml-1 rounded-full px-2 py-0.5 text-xs',
+                            'bg-white/20 text-white' => $seccionActiva === 'asignaciones',
+                            'bg-slate-200 text-slate-700' => $seccionActiva !== 'asignaciones',
+                        ])>
+                            {{ $asignaciones->count() }}
+                        </span>
+                    </button>
+                @endcan
 
-                    <span @class([
-                        'ml-1 rounded-full px-2 py-0.5 text-xs',
-                        'bg-white/20 text-white' => $seccionActiva === 'adjuntos',
-                        'bg-slate-200 text-slate-700' => $seccionActiva !== 'adjuntos',
+                @can('adjuntos.ver')
+                    <button type="button" wire:click="cambiarSeccion('adjuntos')" @class([
+                        'rounded-2xl px-4 py-2.5 text-sm font-bold transition',
+                        'bg-slate-900 text-white' => $seccionActiva === 'adjuntos',
+                        'text-slate-600 hover:bg-slate-100' => $seccionActiva !== 'adjuntos',
                     ])>
-                        {{ $ticketArchivos->count() }}
-                    </span>
-                </button>
+                        Adjuntos
 
-                <button type="button" wire:click="cambiarSeccion('comentarios')" @class([
-                    'rounded-2xl px-4 py-2.5 text-sm font-bold transition',
-                    'bg-slate-900 text-white' => $seccionActiva === 'comentarios',
-                    'text-slate-600 hover:bg-slate-100' => $seccionActiva !== 'comentarios',
-                ])>
-                    Comentarios
+                        <span @class([
+                            'ml-1 rounded-full px-2 py-0.5 text-xs',
+                            'bg-white/20 text-white' => $seccionActiva === 'adjuntos',
+                            'bg-slate-200 text-slate-700' => $seccionActiva !== 'adjuntos',
+                        ])>
+                            {{ $ticketArchivos->count() }}
+                        </span>
+                    </button>
+                @endcan
 
-                    <span @class([
-                        'ml-1 rounded-full px-2 py-0.5 text-xs',
-                        'bg-white/20 text-white' => $seccionActiva === 'comentarios',
-                        'bg-slate-200 text-slate-700' => $seccionActiva !== 'comentarios',
+                @can('comentarios.ver')
+                    <button type="button" wire:click="cambiarSeccion('comentarios')" @class([
+                        'rounded-2xl px-4 py-2.5 text-sm font-bold transition',
+                        'bg-slate-900 text-white' => $seccionActiva === 'comentarios',
+                        'text-slate-600 hover:bg-slate-100' => $seccionActiva !== 'comentarios',
                     ])>
-                        {{ $comentarios->count() }}
-                    </span>
-                </button>
+                        Comentarios
+
+                        <span @class([
+                            'ml-1 rounded-full px-2 py-0.5 text-xs',
+                            'bg-white/20 text-white' => $seccionActiva === 'comentarios',
+                            'bg-slate-200 text-slate-700' => $seccionActiva !== 'comentarios',
+                        ])>
+                            {{ $comentarios->count() }}
+                        </span>
+                    </button>
+                @endcan
             </div>
         </section>
 
@@ -388,14 +394,17 @@
                             </p>
                         </div>
 
-                        <button type="button" wire:click="mostrarCambioEstado"
-                            class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">
-                            Cambiar estado
-                        </button>
+                        @can('tickets.cambiar_estado')
+                            <button type="button" wire:click="mostrarCambioEstado"
+                                class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">
+                                Cambiar estado
+                            </button>
+                        @endcan
                     </div>
 
-                    @if ($mostrarFormularioCambioEstado)
-                        <div class="mb-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                    @can('tickets.cambiar_estado')
+                        @if ($mostrarFormularioCambioEstado)
+                            <div class="mb-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
                             <form wire:submit="guardarCambioEstado" class="space-y-5">
                                 <div>
                                     <label class="mb-2 block text-sm font-bold text-slate-700">
@@ -444,8 +453,9 @@
                                     </button>
                                 </div>
                             </form>
-                        </div>
-                    @endif
+                            </div>
+                        @endif
+                    @endcan
 
                     <div class="space-y-4">
                         @forelse ($historialEstados as $historial)
@@ -547,8 +557,9 @@
         @endif
 
         {{-- Asignaciones --}}
-        @if ($seccionActiva === 'asignaciones')
-            <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        @can('asignaciones.ver')
+            @if ($seccionActiva === 'asignaciones')
+                <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
                 <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                     <div>
                         <p class="text-sm font-bold uppercase tracking-[0.25em] text-blue-600">
@@ -564,14 +575,17 @@
                         </p>
                     </div>
 
-                    <button type="button" wire:click="crearAsignacion"
-                        class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">
-                        Nueva asignación
-                    </button>
+                    @can('asignaciones.crear')
+                        <button type="button" wire:click="crearAsignacion"
+                            class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">
+                            Nueva asignación
+                        </button>
+                    @endcan
                 </div>
 
-                @if ($mostrarFormularioAsignacion)
-                    <div class="mb-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                @can('asignaciones.crear')
+                    @if ($mostrarFormularioAsignacion)
+                        <div class="mb-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
                         <form wire:submit="guardarAsignacion" class="space-y-5">
                             <div class="grid gap-5 md:grid-cols-2">
                                 <div>
@@ -660,8 +674,9 @@
                                 </button>
                             </div>
                         </form>
-                    </div>
-                @endif
+                        </div>
+                    @endif
+                @endcan
 
                 <div class="space-y-4">
                     @forelse ($asignaciones as $asignacion)
@@ -717,16 +732,20 @@
                                 </div>
 
                                 <div class="flex justify-end gap-2">
-                                    <button type="button" wire:click="editarAsignacion({{ $asignacion->id }})"
-                                        class="rounded-xl bg-slate-900 px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-800">
-                                        Editar
-                                    </button>
+                                    @can('asignaciones.crear')
+                                        <button type="button" wire:click="editarAsignacion({{ $asignacion->id }})"
+                                            class="rounded-xl bg-slate-900 px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-800">
+                                            Editar
+                                        </button>
+                                    @endcan
 
-                                    <button type="button" wire:click="eliminarAsignacion({{ $asignacion->id }})"
-                                        wire:confirm="¿Eliminar esta asignación?"
-                                        class="rounded-xl bg-red-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-500">
-                                        Eliminar
-                                    </button>
+                                    @can('asignaciones.liberar')
+                                        <button type="button" wire:click="eliminarAsignacion({{ $asignacion->id }})"
+                                            wire:confirm="¿Eliminar esta asignación?"
+                                            class="rounded-xl bg-red-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-500">
+                                            Eliminar
+                                        </button>
+                                    @endcan
                                 </div>
                             </div>
                         </article>
@@ -737,12 +756,14 @@
                         </div>
                     @endforelse
                 </div>
-            </section>
-        @endif
+                </section>
+            @endif
+        @endcan
 
         {{-- Adjuntos --}}
-        @if ($seccionActiva === 'adjuntos')
-            <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        @can('adjuntos.ver')
+            @if ($seccionActiva === 'adjuntos')
+                <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
                 <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                     <div>
                         <p class="text-sm font-bold uppercase tracking-[0.25em] text-blue-600">
@@ -758,14 +779,17 @@
                         </p>
                     </div>
 
-                    <button type="button" wire:click="crearArchivo"
-                        class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">
-                        Adjuntar archivo
-                    </button>
+                    @can('adjuntos.subir')
+                        <button type="button" wire:click="crearArchivo"
+                            class="inline-flex justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">
+                            Adjuntar archivo
+                        </button>
+                    @endcan
                 </div>
 
-                @if ($mostrarFormularioArchivo)
-                    <div class="mb-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                @can('adjuntos.subir')
+                    @if ($mostrarFormularioArchivo)
+                        <div class="mb-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
                         <form wire:submit="guardarArchivo" class="space-y-5">
                             <div>
                                 <label class="mb-2 block text-sm font-bold text-slate-700">
@@ -802,8 +826,9 @@
                                 </button>
                             </div>
                         </form>
-                    </div>
-                @endif
+                        </div>
+                    @endif
+                @endcan
 
                 <div class="space-y-4">
                     @forelse ($ticketArchivos as $ticketArchivo)
@@ -854,11 +879,13 @@
                                         </a>
                                     @endif
 
-                                    <button type="button" wire:click="eliminarArchivo({{ $ticketArchivo->id }})"
-                                        wire:confirm="¿Eliminar este archivo adjunto?"
-                                        class="rounded-xl bg-red-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-500">
-                                        Eliminar
-                                    </button>
+                                    @can('adjuntos.eliminar')
+                                        <button type="button" wire:click="eliminarArchivo({{ $ticketArchivo->id }})"
+                                            wire:confirm="¿Eliminar este archivo adjunto?"
+                                            class="rounded-xl bg-red-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-500">
+                                            Eliminar
+                                        </button>
+                                    @endcan
                                 </div>
                             </div>
                         </article>
@@ -869,12 +896,14 @@
                         </div>
                     @endforelse
                 </div>
-            </section>
-        @endif
+                </section>
+            @endif
+        @endcan
 
         {{-- Comentarios --}}
-        @if ($seccionActiva === 'comentarios')
-            <div class="space-y-6">
+        @can('comentarios.ver')
+            @if ($seccionActiva === 'comentarios')
+                <div class="space-y-6">
                 <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
                     <div class="mb-6">
                         <p class="text-sm font-bold uppercase tracking-[0.25em] text-blue-600">
@@ -890,7 +919,8 @@
                         </p>
                     </div>
 
-                    <form wire:submit="guardarComentario" class="space-y-5">
+                    @can('comentarios.crear')
+                        <form wire:submit="guardarComentario" class="space-y-5">
                         <div class="grid gap-5 md:grid-cols-2">
                             <div>
                                 <label class="mb-2 block text-sm font-bold text-slate-700">
@@ -913,15 +943,17 @@
                                 @enderror
                             </div>
 
-                            <div class="flex items-end">
-                                <label
-                                    class="flex w-full items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm font-semibold text-slate-700">
-                                    <input type="checkbox" wire:model="comentarioForm.es_interno"
-                                        class="h-4 w-4 rounded border-slate-300">
+                            @can('comentarios.crear_internos')
+                                <div class="flex items-end">
+                                    <label
+                                        class="flex w-full items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm font-semibold text-slate-700">
+                                        <input type="checkbox" wire:model="comentarioForm.es_interno"
+                                            class="h-4 w-4 rounded border-slate-300">
 
-                                    Comentario interno
-                                </label>
-                            </div>
+                                        Comentario interno
+                                    </label>
+                                </div>
+                            @endcan
                         </div>
 
                         <div>
@@ -944,7 +976,8 @@
                                 Guardar comentario
                             </button>
                         </div>
-                    </form>
+                        </form>
+                    @endcan
                 </section>
 
                 <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -960,6 +993,8 @@
 
                     <div class="space-y-4">
                         @forelse ($comentarios as $comentario)
+                            @continue($comentario->es_interno && ! auth()->user()?->can('comentarios.ver_internos'))
+
                             <article class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
                                 <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                                     <div>
@@ -996,11 +1031,13 @@
                                         </p>
                                     </div>
 
-                                    <button type="button" wire:click="eliminarComentario({{ $comentario->id }})"
-                                        wire:confirm="¿Eliminar este comentario?"
-                                        class="rounded-xl bg-red-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-500">
-                                        Eliminar
-                                    </button>
+                                    @can('comentarios.eliminar')
+                                        <button type="button" wire:click="eliminarComentario({{ $comentario->id }})"
+                                            wire:confirm="¿Eliminar este comentario?"
+                                            class="rounded-xl bg-red-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-500">
+                                            Eliminar
+                                        </button>
+                                    @endcan
                                 </div>
 
                                 <p class="mt-4 whitespace-pre-line text-sm leading-7 text-slate-700">
@@ -1015,7 +1052,8 @@
                         @endforelse
                     </div>
                 </section>
-            </div>
-        @endif
+                </div>
+            @endif
+        @endcan
     </div>
 </div>

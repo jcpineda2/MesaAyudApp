@@ -52,10 +52,9 @@ class Show extends Component
 
     public string $seccionActiva = 'resumen';
 
-    public function mount(int $ticket): void
+    public function mount(Ticket $ticket): void
     {
-        $this->ticket = $this->buscarTicket($ticket);
-
+        $this->ticket = $this->buscarTicket($ticket->id);
         $tipoComentario = TipoComentario::query()
             ->where('codigo', 'COMENTARIO')
             ->first();
